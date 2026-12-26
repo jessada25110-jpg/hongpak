@@ -126,7 +126,9 @@ function chunks(text) {
 // เสียงธรรมชาติ: ส่งทีละช่วงยาวพอให้น้ำเสียงต่อเนื่อง
 function passages(text) {
   const out = [], max = 200;
-  for (const sent of thai.normalize(text, true).split(/(?<=[.!?…]["”']?\s)|\n+/)) {
+  // โมเดลอ่าน ๆ เพี้ยน จึงเขียนคำซ้ำให้เต็ม
+  const full = thai.normalize(text, true).replace(/([ก-ฺเ-ๅ็-๎]+)\s*((?:ๆ\s?)+)/g, (_, w, m) => w + (thai.words(w).at(-1) || '').repeat(m.replace(/\s/g, '').length) + (/\s$/.test(m) ? ' ' : ''));
+  for (const sent of full.split(/(?<=[.!?…]["”']?\s)|\n+/)) {
     for (const phrase of sent.trim().split(/\s+/)) {
       if (!phrase) continue;
       let bits = [phrase];
@@ -148,12 +150,12 @@ function edges(x, sr) {
 }
 const rate = w => new DataView(w.buffer, w.byteOffset).getUint32(24, true);
 
-function level(x) {
+function level(x, gain = 1) {
   let peak = 0, s = 0, n = 0;
   for (const v of x) peak = Math.max(peak, Math.abs(v));
   for (const v of x) if (Math.abs(v) > peak * .03) { s += v * v; n++; }
   if (!n || peak < 1e-4) return x;
-  const g = Math.min(.112 / Math.sqrt(s / n), .94 / peak);
+  const g = Math.min(.112 * gain / Math.sqrt(s / n), .94 / peak);
   return x.map(v => v * g);
 }
 const join = parts => { const o = new Float32Array(parts.reduce((s, p) => s + p.length, 0)); let i = 0; for (const p of parts) { o.set(p, i); i += p.length; } return o; };
@@ -208,7 +210,7 @@ async function job(m) {
   }
   if (m.type === 'join') {
     const sr = rate(m.wavs[0]), parts = [];
-    m.wavs.forEach((w, i) => { if (i) parts.push(new Float32Array(.22 * sr)); parts.push(level(edges(Float32Array.from(new Int16Array(w.slice(44).buffer), v => v / 32768), sr))); });
+    m.wavs.forEach((w, i) => { if (i) parts.push(new Float32Array(.22 * sr)); parts.push(level(edges(Float32Array.from(new Int16Array(w.slice(44).buffer), v => v / 32768), sr), m.gain)); });
     const p = pcm(join(parts)), w = wav(p, sr);
     return send({ type: 'done', id: m.id, wav: w, seconds: p.length / sr }, [w.buffer]);
   }

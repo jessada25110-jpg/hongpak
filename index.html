@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ห้องพากย์</title>
-<meta name="claude:search" content="เว็บแปลงข้อความไทยเป็นเสียงพูด เลือกตัวการ์ตูนหัวกลม 8 เสียง เด็ก หนุ่มสาว คนแก่ หรือใส่เสียงตัวเอง สั่งอารมณ์ได้ พิมพ์หรือวางบทในบอลลูนคำพูดแล้วกดสร้างเสียง รองรับบทหลายตัวละคร โหลดเป็น MP3 หรือ ZIP พร้อมซับ SRT ทำงานในเบราว์เซอร์ Thai text to speech, TTS, voiceover, dubbing, คล้าย ElevenLabs">
+<meta name="claude:search" content="เว็บแปลงข้อความไทยเป็นเสียงพูด เลือกตัวการ์ตูนหัวกลม 8 เสียง เด็ก หนุ่มสาว คนแก่ หรือใส่เสียงตัวเอง อ่านบทแล้วใส่อารมณ์ให้เอง พิมพ์หรือวางบทในบอลลูนคำพูดแล้วกดสร้างเสียง รองรับบทหลายตัวละคร โหลดเป็น MP3 หรือ ZIP พร้อมซับ SRT ทำงานในเบราว์เซอร์ Thai text to speech, TTS, voiceover, dubbing, คล้าย ElevenLabs">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;500;700&display=swap">
 <style>
@@ -65,7 +65,7 @@ details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;m
     <div class="names" id="names" hidden></div>
     <div class="bar">
       <label>เสียง <select id="mode"><option value="n">ธรรมชาติ</option><option value="k">แบบเบา</option></select></label>
-      <label id="ml">อารมณ์ <select id="mood"></select></label>
+      <label id="ml">อารมณ์ <select id="mood"></select><select id="power" aria-label="ความแรงของอารมณ์"><option value="0.6">เบา</option><option value="1">พอดี</option><option value="1.6">จัดเต็ม</option></select></label>
       <label>ความเร็ว <input type="range" id="speed" min="0.7" max="1.4" step="0.05" value="1"><output id="sv">1x</output></label>
       <button class="btn" id="demo">ใส่บทตัวอย่าง</button>
       <button class="btn go" id="go">สร้างเสียง</button>
@@ -94,7 +94,8 @@ details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;m
   <p class="dim">เสียงสร้างในเครื่องของคุณ บทไม่ถูกส่งออกไปไหน<br>เสียงธรรมชาติจาก ZONOS3-Mini ของ Zyphra เสียงแบบเบาจาก Kokoro และ FastThaiG2P ของ Amazon สัญญาอนุญาต Apache-2.0 และ MIT ใช้กับงานที่หารายได้ได้</p>
 </div></section>
 <script type="module">
-import * as N from './natural.js';
+import * as N from './natural.js?v=2';
+import { guess } from './feel.js?v=2';
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const EYES = '<circle cx="39" cy="56" r="3.4"/><circle cx="61" cy="56" r="3.4"/>';
 const LASH = EYES + '<path d="M36 55l-5 -.5M64 55l5 -.5" stroke="#241a10" stroke-width="2.4" stroke-linecap="round"/>';
@@ -113,9 +114,10 @@ const OWN = { h: '#5b3fa0', back: '', top: '<path d="M19 50C17 24 34 14 50 14s33
 const PLAY = 'M6 3v18l15-9z', STOP = 'M5 5h14v14H5z', ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const SAMPLE = 'ผู้เล่า: คืนนั้นฝนตกหนักมาก เมืองทั้งเมืองเงียบสนิท\nเรย์: รีบไปเร็ว เราไม่มีเวลาแล้ว\nมิว (กลัว): รอฉันด้วยสิ อย่าทิ้งฉันไว้คนเดียวนะ';
 
-let st = { text: '', voice: 0, speed: 1, fix: '', cast: {}, mood: '', mode: '', own: [] };
+let st = { text: '', voice: 0, speed: 1, fix: '', cast: {}, feel: 'auto', power: 1, pick: {}, mode: '', own: [] };
 try { const s = JSON.parse(localStorage.hongpak_web); if (s && typeof s === 'object') st = { ...st, ...s }; } catch {}
 if (!Array.isArray(st.own)) st.own = [];
+if (!st.pick || typeof st.pick !== 'object') st.pick = {};
 const BASE = V.length, addOwn = o => V.push({ ...OWN, id: o.id, name: o.name, d: 'เสียงของคุณ', n: 'เสียงของคุณ', vec: o.vec });
 st.own.forEach(addOwn);
 const hosted = !!self.claude, gpu = !hosted && await N.supported()   /* หน้าใน claude.ai โหลดโมเดลใหญ่จากข้างนอกไม่ได้ */, auto = !st.mode;
@@ -131,7 +133,7 @@ function parse() {
   for (const s of st.text.split('\n').map(s => s.trim()).filter(Boolean)) {
     const m = !/^[^:：]*\d:\d/.test(s) && s.match(/^([^:：]{1,24}?)\s*[:：]\s*(.+)$/);
     const l = m ? { who: m[1], text: m[2] } : { who: '', text: s };
-    for (const k of ['who', 'text']) l[k] = l[k].replace(k === 'who' ? /\s*\(([^()]+)\)$/ : /^\(([^()]+)\)\s*/, (a, w) => { const f = Object.keys(N.MOODS).find(i => N.MOODS[i][0] === w.trim()); if (f === undefined) return a; l.mood = f; return ''; });
+    for (const k of ['who', 'text']) l[k] = l[k].replace(k === 'who' ? /\s*\(([^()]+)\)$/ : /^\(([^()]+)\)\s*/, (a, w) => { const f = Object.keys(N.MOODS).find(i => N.MOODS[i][0] === w.trim()) ?? N.ALIAS[w.trim()]; if (f === undefined) return a; l.mood = f; return ''; });
     out.push(l);
   }
   return out;
@@ -179,7 +181,7 @@ const busy = () => lines.some(l => l.state === 'wait');
 function btn() { $('go').textContent = busy() ? 'หยุด' : 'สร้างเสียง'; $('go').disabled = !busy() && !st.text.trim(); const ok = lines.some(l => l.url); for (const i of ['all', 'mp3', 'zip']) $(i).disabled = !ok || busy(); }
 function worker() {
   if (W) return W;
-  W = new Worker('worker.js', { type: 'module' });
+  W = new Worker('worker.js?v=2', { type: 'module' });
   W.onerror = () => { fail('เบราว์เซอร์นี้เปิดตัวสร้างเสียงไม่ได้ ลองใช้ Chrome, Edge หรือ Safari รุ่นล่าสุด'); W = null; loaded = false; };
   W.onmessage = ({ data: m }) => {
     if (m.type === 'load') { $('load').hidden = false; $('load').firstChild.style.width = m.percent + '%'; $('status').textContent = m.percent < 100 ? `กำลังโหลดตัวสร้างเสียง ${m.percent}%` : 'กำลังเตรียมตัวสร้างเสียง'; }
@@ -203,9 +205,10 @@ const time = s => s < 60 ? s.toFixed(1) + ' วินาที' : `${s / 60 | 0}
 function fail(msg) { lines.forEach(l => { if (l.state === 'wait') l.state = 'err', l.msg = 'ยังไม่ได้สร้าง'; row(l); }); $('err').textContent = msg; $('load').hidden = true; btn(); }
 function row(l) {
   const r = document.querySelector(`.r[data-id="${l.id}"]`); if (!r) return;
-  r.querySelector('.play').disabled = !l.url || l.state === 'wait'; r.querySelector('[data-again]').disabled = l.state === 'wait'; r.querySelector('[data-one]').disabled = !l.url;
-  r.querySelector('small').textContent = (l.who ? l.who + ' · ' : '') + V[l.voice].name + (nat() && l.mood ? ' ' + N.MOODS[l.mood][0] : '') + ' · ' + (l.state === 'ok' ? time(l.sec) : l.state === 'err' ? l.msg : l.busy ? 'กำลังพากย์' + (l.total > 1 ? ` ${l.done + 1}/${l.total}` : '') : 'รอคิว');
+  r.querySelector('.play').disabled = !l.url || l.state === 'wait'; for (const b of r.querySelectorAll('[data-again],[data-mood]')) b.disabled = busy(); r.querySelector('[data-one]').disabled = !l.url;
+  r.querySelector('small').textContent = (l.who ? l.who + ' · ' : '') + V[l.voice].name + ' · ' + (l.state === 'ok' ? time(l.sec) : l.state === 'err' ? l.msg : l.busy ? 'กำลังพากย์' + (l.total > 1 ? ` ${l.done + 1}/${l.total}` : '') : 'รอคิว');
 }
+const moods = (on, auto) => (auto ? '<option value="auto">อัตโนมัติ</option>' : '') + Object.entries(N.MOODS).map(([k, [n]]) => `<option value="${k}"${k === on ? ' selected' : ''}>${n}</option>`).join('');
 let halt = null;
 const busyText = f => `กำลังโหลดเสียงธรรมชาติ ${Math.floor(f * 100)}% ทำครั้งแรกครั้งเดียว`;
 async function ready() {
@@ -229,8 +232,8 @@ async function natural(ls, fix) {
       if (r.type === 'error') throw Error(r.message);
       if (!r.passages.length) throw Error('ไม่มีคำให้อ่านในบรรทัดนี้');
       const wavs = [], seed = Math.random() * 2 ** 32 >>> 0;
-      for (const [i, p] of r.passages.entries()) { l.busy = true; l.done = i; l.total = r.passages.length; row(l); wavs.push(await N.say(p, V[l.voice].vec || V[l.voice].id, { mood: l.mood, speed: st.speed, seed, signal: me.signal })); }
-      worker().postMessage({ type: 'join', id: l.id, wavs });
+      for (const [i, p] of r.passages.entries()) { l.busy = true; l.done = i; l.total = r.passages.length; row(l); wavs.push(await N.say(p, V[l.voice].vec || V[l.voice].id, { mood: l.mood, power: st.power, speed: st.speed, seed, signal: me.signal })); }
+      worker().postMessage({ type: 'join', id: l.id, wavs, gain: N.MOODS[l.mood]?.[2] });
     } catch (e) { if (me.signal.aborted) return; console.error(e); l.state = 'err'; l.msg = e.message; row(l); btn(); if (!busy()) $('status').textContent = 'พากย์เสร็จแล้ว'; }
   }
 }
@@ -241,10 +244,10 @@ $('go').onclick = () => {
   const p = parse(), w = worker(), fix = fixes();
   // บรรทัดที่ไม่เปลี่ยนใช้เสียงเดิม ไม่ต้องรอใหม่
   const old = lines; run++;
-  lines = p.map(x => { const voice = x.who ? st.cast[x.who] : st.voice, mood = nat() ? x.mood ?? st.mood : '', key = JSON.stringify([x.text, V[voice].id, st.speed, st.fix, mood, st.mode]), i = old.findIndex(o => o.key === key && o.url); return i >= 0 ? { ...old.splice(i, 1)[0], who: x.who } : { ...x, id: 'l' + ++uid, voice, mood, key, state: 'wait' }; });
+  lines = p.map(x => { const voice = x.who ? st.cast[x.who] : st.voice, mood = nat() ? x.mood ?? st.pick[x.who + '|' + x.text] ?? (st.feel === 'auto' ? guess(x.text, x.who) : st.feel) : '', key = JSON.stringify([x.text, V[voice].id, st.speed, st.fix, mood, mood && st.power, st.mode]), i = old.findIndex(o => o.key === key && o.url); return i >= 0 ? { ...old.splice(i, 1)[0], who: x.who } : { ...x, id: 'l' + ++uid, voice, mood, key, state: 'wait' }; });
   old.forEach(o => o.url && URL.revokeObjectURL(o.url));
   $('res').hidden = false;
-  $('list').innerHTML = lines.map(l => `<div class="r" data-id="${l.id}"><button class="play" aria-label="ฟัง">${ico(PLAY)}</button>${face(V[l.voice], 'f')}<div><p>${esc(l.text)}</p><small></small></div><div class="x"><button class="btn" data-again>พูดใหม่</button><button class="btn" data-one>MP3</button></div></div>`).join('');
+  $('list').innerHTML = lines.map(l => `<div class="r" data-id="${l.id}"><button class="play" aria-label="ฟัง">${ico(PLAY)}</button>${face(V[l.voice], 'f')}<div><p>${esc(l.text)}</p><small></small></div><div class="x">${nat() ? `<select data-mood aria-label="อารมณ์ของบรรทัดนี้">${moods(l.mood)}</select>` : ''}<button class="btn" data-again>พูดใหม่</button><button class="btn" data-one>MP3</button></div></div>`).join('');
   lines.forEach(row); btn();
   if (busy()) send(lines.filter(l => l.state === 'wait'), w, fix);
 };
@@ -253,6 +256,10 @@ function send(ls, w, fix) {
   ls.forEach(l => w.postMessage({ type: 'say', id: l.id, run, text: l.text, voice: l.voice, speed: st.speed, fix }));
   $('status').textContent = loaded ? 'กำลังพากย์' : 'กำลังโหลดตัวสร้างเสียง';
 }
+// เปลี่ยนอารมณ์ของบรรทัดเดียว แล้วพากย์บรรทัดนั้นใหม่
+$('list').onchange = e => { const l = lines.find(l => l.id === e.target.closest('.r')?.dataset.id); if (!l || !e.target.matches('[data-mood]')) return;
+  l.mood = e.target.value; st.pick[l.who + '|' + l.text] = l.mood; const ks = Object.keys(st.pick); if (ks.length > 300) delete st.pick[ks[0]]; save(); const k = JSON.parse(l.key); k[4] = l.mood; k[5] = l.mood && st.power; l.key = JSON.stringify(k); 
+  stop(); run++; l.state = 'wait'; l.busy = false; row(l); btn(); send([l], worker(), fixes()); };
 $('list').onclick = e => { const r = e.target.closest('.r'), l = r && lines.find(l => l.id === r.dataset.id); if (l && e.target.closest('[data-again]') && !busy()) { stop(); run++; l.state = 'wait'; l.busy = false; row(l); btn(); return send([l], worker(), fixes()); }
   if (!l?.url || l.state === 'wait') return;
   if (e.target.closest('.play')) { $('all').dataset.on = ''; now === 'r' + l.id ? stop() : start(l.url, 'r' + l.id); } else if (e.target.closest('[data-one]')) out('mp3', [l], `${l.who || V[l.voice].name}_${l.text.slice(0, 20)}`); };
@@ -274,12 +281,13 @@ $('mp3').onclick = () => out('mp3', lines.filter(l => l.url), 'เสียง�
 $('zip').onclick = () => out('zip', lines.filter(l => l.url), 'เสียงพากย์');
 
 /* แบบเสียง อารมณ์ เสียงของตัวเอง */
-$('mood').innerHTML = Object.entries(N.MOODS).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('');
-$('mood').onchange = () => { st.mood = $('mood').value; save(); };
+$('mood').innerHTML = moods('', true);
+$('mood').onchange = () => { st.feel = $('mood').value; save(); };
+$('power').onchange = () => { st.power = +$('power').value; save(); };
 function mode() {
   $('mode').value = st.mode; $('mode').options[0].disabled = !gpu; $('mode').parentNode.hidden = hosted; $('ml').hidden = !nat(); $('ownd').hidden = !nat();
   if (!nat() && st.voice >= BASE) st.voice = 0;
-  $('hint').textContent = nat() ? 'เสียงธรรมชาติโหลดครั้งแรกราว 920 MB แล้วเก็บไว้ในเครื่อง ใส่อารมณ์รายบรรทัดได้ เช่น เรย์ (โกรธ): หยุดนะ' : gpu ? 'เสียงแบบเบาโหลดราว 98 MB เสียงเรียบกว่า เหมาะกับมือถือ' : hosted ? 'หน้านี้มีเฉพาะเสียงแบบเบา เสียงธรรมชาติกับการสั่งอารมณ์อยู่ในห้องพากย์ฉบับเปิดบนคอมพิวเตอร์' : 'เบราว์เซอร์นี้ใช้เสียงธรรมชาติไม่ได้ เปิดด้วย Chrome หรือ Edge บนคอมพิวเตอร์จะได้เสียงที่เหมือนคนกว่า';
+  $('hint').textContent = nat() ? 'เสียงธรรมชาติโหลดครั้งแรกราว 920 MB แล้วเก็บไว้ในเครื่อง อารมณ์อัตโนมัติจะอ่านบทแล้วเลือกให้ หรือระบุเองได้ เช่น เรย์ (โกรธ): หยุดนะ' : gpu ? 'เสียงแบบเบาโหลดราว 98 MB เสียงเรียบกว่า เหมาะกับมือถือ' : hosted ? 'หน้านี้มีเฉพาะเสียงแบบเบา เสียงธรรมชาติกับการสั่งอารมณ์อยู่ในห้องพากย์ฉบับเปิดบนคอมพิวเตอร์' : 'เบราว์เซอร์นี้ใช้เสียงธรรมชาติไม่ได้ เปิดด้วย Chrome หรือ Edge บนคอมพิวเตอร์จะได้เสียงที่เหมือนคนกว่า';
   cast();
 }
 $('mode').onchange = () => { if (busy()) $('go').click(); stop(); st.mode = $('mode').value; save(); mode(); };
@@ -299,7 +307,8 @@ $('own').onsubmit = async e => {
   $('ob').disabled = false;
 };
 
-$('mood').value = st.mood = N.MOODS[st.mood] ? st.mood : '';
+$('mood').value = st.feel = N.MOODS[st.feel] ? st.feel : 'auto';
+$('power').value = st.power = [.6, 1, 1.6].includes(st.power) ? st.power : 1;
 mode(); mine();
 $('text').value = st.text; $('speed').value = st.speed; $('sv').value = st.speed + 'x'; $('fix').value = st.fix; names(); paint(); btn(); grow(); document.fonts?.ready.then(grow);
 </script>
