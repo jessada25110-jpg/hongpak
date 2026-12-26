@@ -1,0 +1,12 @@
+Thai Kokoro model and pronunciation data: FastThaiG2P v0.3.0, Copyright Amazon.com, Inc. or its affiliates, Apache-2.0
+  (weights converted to 8-bit; dictionary converted to Kokoro phonemes and extended with names)
+Voice packs: blended from FastThaiG2P thai_som and hexgrad/Kokoro-82M, Apache-2.0
+ONNX Runtime Web 1.22.0, Microsoft, MIT
+@breezystack/lamejs 1.2.7, LGPL-3.0 (lame.js, unmodified)
+Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+natural/: ZONOS3-Mini, Copyright (c) 2026 Zyphra, Inc.
+  weights (backbone, zac, spk, companions, laci): Apache-2.0, files split into smaller parts
+  engine.js, worker.js, codec-worker.js: built from github.com/Zyphra/ZONOS3-Mini servers/web, MIT (natural/LICENSE.txt),
+  changed: weight loader reads split files, speech editing and extra decoders removed
+voices-natural.json: voice vectors of synthetic voices designed with VoxCPM2 (OpenBMB, Apache-2.0), not of real people

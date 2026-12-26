@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ห้องพากย์</title>
+<meta name="claude:search" content="เว็บแปลงข้อความไทยเป็นเสียงพูด เลือกตัวการ์ตูนหัวกลม 8 เสียง เด็ก หนุ่มสาว คนแก่ หรือใส่เสียงตัวเอง สั่งอารมณ์ได้ พิมพ์หรือวางบทในบอลลูนคำพูดแล้วกดสร้างเสียง รองรับบทหลายตัวละคร โหลดเป็น MP3 หรือ ZIP พร้อมซับ SRT ทำงานในเบราว์เซอร์ Thai text to speech, TTS, voiceover, dubbing, คล้าย ElevenLabs">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--stage:light-dark(#ffcf2e,#3a2c05);--on:light-dark(#241a02,#ffe9a6);--bg:light-dark(#fff,#16130c);--paper:light-dark(#fff,#221d12);--ink:light-dark(#1f1a10,#f4ecd9);--dim:light-dark(#655b47,#b9ad93);--line:light-dark(#ddd4c0,#463d2a);--go:light-dark(#d42f1c,#ff6b52);--go-ink:light-dark(#fff,#220500);--face:#fffdf6;--dark:#241a10}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:clip}
+h1,h2,button,.b{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500}
+h1,h2,p{margin:0}button,input,select,textarea{font-size:16px;color:inherit}input,select,textarea{font-family:inherit}
+:focus-visible{outline:3px solid light-dark(#1259c3,#8fc1ff);outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+.stage{background:var(--stage);color:var(--on);padding:22px 0 30px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;flex-wrap:wrap}
+h1{font-size:34px;line-height:1.2;font-weight:600}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));margin:14px 0 0}
+.who{border:0;background:none;padding:6px 2px 14px;cursor:pointer;text-align:center;line-height:1.3;position:relative;border-radius:14px}
+.who svg{width:min(100%,104px);display:block;margin:0 auto 4px;transition:transform .18s}
+.who:hover svg{transform:translateY(-4px)}
+.who span{display:block;font:14px Sarabun,sans-serif}
+.hint{margin-top:10px}.who[aria-checked=true] .b{background:var(--on);color:var(--stage);border-radius:20px;padding:1px 14px}
+.who[aria-checked=true]::after{content:"";position:absolute;left:50%;bottom:-11px;border:13px solid transparent;border-top:0;border-bottom-color:var(--paper);transform:translateX(-50%)}
+.mouth{transform-origin:50px 69px}.talk .mouth{animation:t .24s infinite alternate}@keyframes t{to{transform:scaleY(2.4)}}
+.say{background:var(--paper);color:var(--ink);border-radius:22px;padding:20px;margin-top:10px}
+.say textarea{width:100%;border:0;background:none;resize:none;font-size:20px;line-height:1.65;min-height:132px;max-height:50vh;display:block;outline-offset:8px}
+.say textarea::placeholder,#fix::placeholder{color:var(--dim);opacity:1}
+.bar{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bar label{display:flex;align-items:center;gap:10px;font-size:15px}
+.bar input[type=range]{width:130px;height:44px;accent-color:var(--go)}
+output{font-variant-numeric:tabular-nums;min-width:3em}
+.btn{min-height:46px;padding:8px 20px;border-radius:24px;border:2px solid var(--line);background:none;cursor:pointer}
+.btn:hover:not(:disabled){border-color:currentColor}.btn:disabled{opacity:.45;cursor:default}
+.go{background:var(--go);border-color:var(--go);color:var(--go-ink);font-size:19px;padding:10px 32px;margin-left:auto}
+.names{display:flex;flex-wrap:wrap;gap:10px 18px;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.names label{font-size:15px;display:flex;gap:8px;align-items:center}
+select{min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:4px 10px}
+.load{height:8px;border-radius:5px;background:light-dark(#0002,#fff2);overflow:hidden;margin-top:12px}.load i{display:block;height:100%;width:0;background:var(--go);transition:width .3s}
+.err{color:var(--go);font-weight:500}
+.out{padding:28px 0 60px}
+.out .bar{margin:0 0 10px}h2{font-size:24px;margin-right:auto}
+.r{display:grid;grid-template-columns:48px 54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.r svg.f{width:54px;display:block}.r p{overflow-wrap:anywhere}.r small{color:var(--dim);font-size:14px}
+.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--stage);color:var(--on);cursor:pointer;display:grid;place-items:center}.play:disabled{opacity:.4}
+.play svg{width:20px;fill:currentColor}
+#own{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:12px;max-width:760px}#own label{display:block;font-size:15px}#own input:not([type=checkbox]){width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:8px 12px}#own .w2{grid-column:1/-1}#own .ck{display:flex;gap:10px;align-items:start}#own .ck input{width:22px;height:22px;flex:none;accent-color:var(--go)}.x{display:flex;gap:8px}
+details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;min-height:32px;font-weight:500}
+#fix{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 14px;margin-top:10px}
+.dim{color:var(--dim);font-size:15px}
+@media(max-width:720px){.cast{grid-template-columns:repeat(4,1fr);row-gap:2px}#own{grid-template-columns:1fr}.who[aria-checked=true]::after{display:none}.who svg{width:72px}h1{font-size:30px}.go{width:100%;margin:0}.w{padding:0 16px}.r{grid-template-columns:48px minmax(0,1fr) auto}.r svg.f{display:none}.r .x{grid-column:2/-1}.r .btn{min-height:44px;padding:6px 16px}.say{padding:16px}h2{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="stage"><div class="w">
+  <div class="top"><h1>ห้องพากย์</h1><p id="status" role="status">แตะตัวละครเพื่อฟังเสียง</p></div>
+  <div class="cast" role="radiogroup" aria-label="เลือกเสียง" id="cast"></div>
+  <div class="say">
+    <textarea id="text" aria-label="บทพากย์" maxlength="20000" placeholder="พิมพ์หรือวางบทที่นี่&#10;ถ้ามีหลายตัวละคร ให้ขึ้นบรรทัดใหม่แล้วใส่ชื่อนำหน้า เช่น เรย์: รีบไปเร็ว"></textarea>
+    <div class="names" id="names" hidden></div>
+    <div class="bar">
+      <label>เสียง <select id="mode"><option value="n">ธรรมชาติ</option><option value="k">แบบเบา</option></select></label>
+      <label id="ml">อารมณ์ <select id="mood"></select></label>
+      <label>ความเร็ว <input type="range" id="speed" min="0.7" max="1.4" step="0.05" value="1"><output id="sv">1x</output></label>
+      <button class="btn" id="demo">ใส่บทตัวอย่าง</button>
+      <button class="btn go" id="go">สร้างเสียง</button>
+    </div>
+    <p class="dim hint" id="hint"></p>
+    <div class="load" id="load" hidden><i></i></div>
+    <p class="err" id="err" role="alert"></p>
+  </div>
+</div></section>
+<section class="out"><div class="w">
+  <div id="res" hidden>
+    <div class="bar"><h2>เสียงของคุณ</h2><button class="btn" id="all">ฟังทั้งหมด</button><button class="btn" id="mp3">โหลด MP3</button><button class="btn" id="zip">โหลด ZIP แยกบรรทัด + ซับ</button></div>
+    <p class="dim" id="note" role="status"></p>
+    <div id="list"></div>
+  </div>
+  <details id="ownd"><summary>ใช้เสียงของตัวเอง</summary>
+    <p class="dim">ใส่คลิปพูดคนเดียว ไม่มีเพลง 10 ถึง 30 วินาที ยิ่งพูดเป็นธรรมชาติ เสียงที่ได้ยิ่งเป็นธรรมชาติ ไฟล์ไม่ถูกส่งออกจากเครื่อง</p>
+    <form id="own"><label>ชื่อเสียง<input id="on" maxlength="16" required></label><label>คลิปเสียง<input type="file" id="of" accept="audio/*,video/mp4" required></label>
+    <label class="ck w2"><input type="checkbox" id="oc" required><span>นี่คือเสียงของฉัน หรือเจ้าของเสียงอนุญาตให้ใช้แล้ว</span></label><div class="bar w2"><button class="btn" id="ob">เพิ่มเสียง</button><span id="om" role="status"></span></div></form>
+    <div id="mine"></div>
+  </details>
+  <details><summary>อ่านคำไหนผิด แก้ได้ที่นี่</summary>
+    <p class="dim">บรรทัดละคำ เขียนคำเดิม = คำอ่าน แล้วกดสร้างเสียงใหม่ คำอังกฤษที่ไม่รู้จักจะอ่านทีละตัวอักษร จึงควรใส่คำอ่านไทยให้</p>
+    <textarea id="fix" rows="3" aria-label="คำอ่าน" placeholder="Skyline = สกายไลน์"></textarea>
+  </details>
+  <p class="dim">เสียงสร้างในเครื่องของคุณ บทไม่ถูกส่งออกไปไหน<br>เสียงธรรมชาติจาก ZONOS3-Mini ของ Zyphra เสียงแบบเบาจาก Kokoro และ FastThaiG2P ของ Amazon สัญญาอนุญาต Apache-2.0 และ MIT ใช้กับงานที่หารายได้ได้</p>
+</div></section>
+<script type="module">
+import * as N from './natural.js';
+const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const EYES = '<circle cx="39" cy="56" r="3.4"/><circle cx="61" cy="56" r="3.4"/>';
+const LASH = EYES + '<path d="M36 55l-5 -.5M64 55l5 -.5" stroke="#241a10" stroke-width="2.4" stroke-linecap="round"/>';
+const V = [
+  { id: 'som', n: 'หญิงสาวสดใส', name: 'ส้ม', d: 'หญิง โทนสูง', h: '#6b2f12', back: '<path d="M16 50C12 18 34 8 50 8s38 10 34 42l4 38H72V50H28v38H12z"/>', top: '<path d="M20 50C20 26 34 17 50 17s30 9 30 33C70 46 62 38 58 30 50 42 34 46 20 50z"/>', x: '<circle cx="77" cy="28" r="7" fill="#ff7a1a"/>', girl: 1 },
+  { id: 'fah', n: 'หญิงสุขุม', name: 'ฟ้า', d: 'หญิง โทนกลาง', h: '#1f4f8f', back: '<path d="M14 56C10 20 32 10 50 10s40 10 36 46c0 12-4 18-10 18H24c-6 0-10-6-10-18z"/>', top: '<path d="M20 52V42C22 24 36 17 50 17s28 7 30 25v10L70 40H30z"/>', x: '', girl: 1 },
+  { id: 'pim', n: 'เด็กหญิง', name: 'พิม', d: 'หญิง โทนกลาง', h: '#241a10', back: '<circle cx="18" cy="30" r="13"/><circle cx="82" cy="30" r="13"/>', top: '<path d="M20 50C18 24 36 15 50 15s32 9 30 35C74 40 66 33 50 32 34 33 26 40 20 50z"/>', x: '<circle cx="28" cy="35" r="3.500" fill="#e8423a"/><circle cx="72" cy="35" r="3.500" fill="#e8423a"/>', girl: 1 },
+  { id: 'meena', n: 'หญิงร้าย', name: 'มีนา', d: 'หญิง โทนสูง', h: '#a3264f', back: '<path d="M72 20c26-2 26 34 14 56-8-6-10-24-16-34z"/>', top: '<path d="M20 50C18 24 34 15 50 15s32 9 30 35c-4-8-10-12-16-20-10 8-30 10-44 20z"/>', x: '<path d="M70 20l12-8 2 14z" fill="#2aa5a0"/>', girl: 1 },
+  { id: 'khem', n: 'ชาย ผู้เล่า', name: 'เข้ม', d: 'ชาย โทนต่ำ', h: '#241a10', back: '', top: '<path d="M19 48C16 22 34 13 52 13s32 11 29 35l-6-14c-16 2-34 0-46-6-4 6-8 12-10 20z"/>', x: '<path d="M32 48l12 3M68 48l-12 3" stroke="#241a10" stroke-width="3.4" stroke-linecap="round"/>' },
+  { id: 'chai', n: 'คุณตา', name: 'ชัย', d: 'ชาย โทนกลาง', h: '#77706a', back: '', top: '<path d="M19 52c-2-16 4-26 12-31 12-6 28-6 38 0 8 5 14 15 12 31l-6-16c-14-6-36-6-50 0z"/>', x: '<g fill="none" stroke="#241a10" stroke-width="2.6"><circle cx="39" cy="56" r="9"/><circle cx="61" cy="56" r="9"/><path d="M48 55h4"/></g><path d="M39 67q11-5 22 0-11 1-22 0z" fill="#77706a"/>' },
+  { id: 'ton', n: 'พระเอกหนุ่ม', name: 'ต้น', d: 'ชาย โทนกลาง', h: '#8a4a12', back: '', top: '<path d="M19 50l-5-18 11 3-2-16 14 7 5-15 11 12 12-11 1 15 14-3-4 14 9 6-9 6C70 40 60 34 50 34S28 40 19 50z"/>', x: '' },
+  { id: 'boy', n: 'เด็กชาย', name: 'บอย', d: 'ชาย โทนต่ำ', h: '#1e6b47', back: '', top: '<path d="M20 44C20 22 36 13 50 13s30 9 30 31H20z"/><path d="M18 40h52c14 0 24 3 26 8-10 1-24 0-30-1H18z" fill="#164f35"/>', x: '' },
+];
+const face = (v, c = '') => `<svg viewBox="0 0 100 96" class="${c}" aria-hidden="true"><g fill="${v.h}">${v.back}</g><circle cx="50" cy="54" r="31" fill="#fffdf6" stroke="#241a10" stroke-width="2.500"/><g fill="${v.h}">${v.top}</g><g fill="#241a10">${v.girl ? LASH : EYES}</g>${v.x}<path class="mouth" d="M42 68q8 7 16 0-8 2-16 0z" fill="#7c1d12" stroke="#7c1d12" stroke-width="1.500" stroke-linejoin="round"/></svg>`;
+const OWN = { h: '#5b3fa0', back: '', top: '<path d="M19 50C17 24 34 14 50 14s33 10 31 36c-6-10-14-16-31-16S25 40 19 50z"/>', x: '<path d="M17 58C12 20 88 20 83 58" fill="none" stroke="#241a10" stroke-width="4"/><rect x="12" y="50" width="11" height="19" rx="5" fill="#d42f1c"/><rect x="77" y="50" width="11" height="19" rx="5" fill="#d42f1c"/>' };
+const PLAY = 'M6 3v18l15-9z', STOP = 'M5 5h14v14H5z', ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const SAMPLE = 'ผู้เล่า: คืนนั้นฝนตกหนักมาก เมืองทั้งเมืองเงียบสนิท\nเรย์: รีบไปเร็ว เราไม่มีเวลาแล้ว\nมิว (กลัว): รอฉันด้วยสิ อย่าทิ้งฉันไว้คนเดียวนะ';
+
+let st = { text: '', voice: 0, speed: 1, fix: '', cast: {}, mood: '', mode: '', own: [] };
+try { const s = JSON.parse(localStorage.hongpak_web); if (s && typeof s === 'object') st = { ...st, ...s }; } catch {}
+if (!Array.isArray(st.own)) st.own = [];
+const BASE = V.length, addOwn = o => V.push({ ...OWN, id: o.id, name: o.name, d: 'เสียงของคุณ', n: 'เสียงของคุณ', vec: o.vec });
+st.own.forEach(addOwn);
+const hosted = !!self.claude, gpu = !hosted && await N.supported()   /* หน้าใน claude.ai โหลดโมเดลใหญ่จากข้างนอกไม่ได้ */, auto = !st.mode;
+if (!gpu) st.mode = 'k'; else if (auto) st.mode = N.phone() ? 'k' : 'n';
+const nat = () => st.mode === 'n', D = v => nat() ? v.n : v.d;
+if (!V[st.voice] || (!nat() && st.voice >= BASE)) st.voice = 0;
+const save = () => { try { localStorage.hongpak_web = JSON.stringify(st); } catch {} };
+self.claude?.hot?.snapshot?.(() => st);
+
+/* บท */
+function parse() {
+  const out = [];
+  for (const s of st.text.split('\n').map(s => s.trim()).filter(Boolean)) {
+    const m = !/^[^:：]*\d:\d/.test(s) && s.match(/^([^:：]{1,24}?)\s*[:：]\s*(.+)$/);
+    const l = m ? { who: m[1], text: m[2] } : { who: '', text: s };
+    for (const k of ['who', 'text']) l[k] = l[k].replace(k === 'who' ? /\s*\(([^()]+)\)$/ : /^\(([^()]+)\)\s*/, (a, w) => { const f = Object.keys(N.MOODS).find(i => N.MOODS[i][0] === w.trim()); if (f === undefined) return a; l.mood = f; return ''; });
+    out.push(l);
+  }
+  return out;
+}
+const GUESS = /หญิง|สาว|แม่|ยาย|ป้า|พี่สาว|มิว|นาง|เมย์|มิ้น/;
+function names() {
+  const who = [...new Set(parse().map(p => p.who))].filter(Boolean);
+  who.forEach((w, i) => { if (!V[st.cast[w]] || (!nat() && st.cast[w] >= BASE)) { const used = who.map(x => st.cast[x]), pool = GUESS.test(w) ? [0, 1, 3, 2] : /เล่า|บรรยาย/.test(w) ? [4, 6, 7, 5] : [6, 4, 7, 5]; st.cast[w] = pool.find(x => !used.includes(x)) ?? pool[i % 4]; } });
+  $('names').hidden = !who.length;
+  const k = who.join('|') + st.mode + V.length;
+  if ($('names').dataset.k !== k) {
+    $('names').dataset.k = k;
+    $('names').innerHTML = who.map(w => `<label><b>${esc(w)}</b><select data-w="${esc(w)}">${V.slice(0, nat() ? V.length : BASE).map((v, i) => `<option value="${i}"${st.cast[w] === i ? ' selected' : ''}>${esc(v.name)} (${D(v)})</option>`).join('')}</select></label>`).join('');
+  }
+}
+$('names').onchange = e => { st.cast[e.target.dataset.w] = +e.target.value; save(); listen(+e.target.value); };
+const grow = () => { const t = $('text'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+$('text').oninput = () => { st.text = $('text').value; save(); grow(); names(); btn(); };
+$('speed').oninput = () => { st.speed = +$('speed').value; $('sv').value = st.speed + 'x'; save(); };
+$('fix').oninput = () => { st.fix = $('fix').value; save(); };
+$('demo').onclick = () => { if (st.text.trim() && st.text !== SAMPLE && $('demo').dataset.sure !== '1') { $('demo').dataset.sure = '1'; $('demo').textContent = 'แตะอีกครั้งเพื่อแทนบทเดิม'; setTimeout(() => { $('demo').dataset.sure = ''; $('demo').textContent = 'ใส่บทตัวอย่าง'; }, 4000); return; }
+  $('demo').dataset.sure = ''; $('demo').textContent = 'ใส่บทตัวอย่าง'; $('text').value = SAMPLE; $('text').oninput(); };
+
+/* เสียง */
+const au = new Audio(); let now = null, queue = [];
+function stop() { au.pause(); now = null; queue = []; paint(); }
+function start(src, tag, rest = []) { queue = rest; now = tag; au.src = src; au.play().catch(e => { if (e.name !== 'AbortError') { stop(); $('err').textContent = 'เล่นเสียงไม่ได้ ลองแตะอีกครั้ง'; } }); paint(); }
+au.onended = () => { const n = queue.shift(); now = null; if (n) { const r = queue; setTimeout(() => queue === r && start(n.url, 'r' + n.id, r), 400); } else paint(); };
+function paint() {
+  document.querySelectorAll('.who').forEach((b, i) => { b.setAttribute('aria-checked', i === st.voice); b.tabIndex = i === st.voice ? 0 : -1; const l = lines.find(l => now === 'r' + l.id); b.classList.toggle('talk', now === 'v' + i || l?.voice === i); });
+  document.querySelectorAll('.r').forEach(r => { const on = now === 'r' + r.dataset.id, b = r.querySelector('.play'); r.classList.toggle('talk', on); b.innerHTML = ico(on ? STOP : PLAY); b.setAttribute('aria-label', on ? 'หยุด' : 'ฟัง'); });
+  $('all').textContent = now?.[0] === 'r' && (queue.length || $('all').dataset.on) ? 'หยุดฟัง' : 'ฟังทั้งหมด'; if (!now && !queue.length) $('all').dataset.on = '';
+}
+const listen = i => { $('all').dataset.on = ''; if (V[i].vec) return stop(); start(`samples/${nat() ? 'n-' : ''}${V[i].id}.mp3`, 'v' + i); };
+function cast() {
+$('cast').innerHTML = V.slice(0, nat() ? V.length : BASE).map(v => `<button class="who" role="radio">${face(v)}<span><span class="b" style="display:inline-block;font-size:17px">${esc(v.name)}</span></span><span>${D(v)}</span></button>`).join('');
+document.querySelectorAll('.who').forEach((b, i) => { b.onclick = () => { st.voice = i; save(); listen(i); };
+  b.onkeydown = e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const n = [...document.querySelectorAll('.who')].at((i + d) % document.querySelectorAll('.who').length); n.focus(); n.click(); } }; });
+  $('names').dataset.k = ''; names(); paint();
+}
+
+/* สร้างเสียง */
+let W, lines = [], run = 0, loaded = false, uid = 0; const files = {};
+const busy = () => lines.some(l => l.state === 'wait');
+function btn() { $('go').textContent = busy() ? 'หยุด' : 'สร้างเสียง'; $('go').disabled = !busy() && !st.text.trim(); const ok = lines.some(l => l.url); for (const i of ['all', 'mp3', 'zip']) $(i).disabled = !ok || busy(); }
+function worker() {
+  if (W) return W;
+  W = new Worker('worker.js', { type: 'module' });
+  W.onerror = () => { fail('เบราว์เซอร์นี้เปิดตัวสร้างเสียงไม่ได้ ลองใช้ Chrome, Edge หรือ Safari รุ่นล่าสุด'); W = null; loaded = false; };
+  W.onmessage = ({ data: m }) => {
+    if (m.type === 'load') { $('load').hidden = false; $('load').firstChild.style.width = m.percent + '%'; $('status').textContent = m.percent < 100 ? `กำลังโหลดตัวสร้างเสียง ${m.percent}%` : 'กำลังเตรียมตัวสร้างเสียง'; }
+    else if (m.type === 'ready') { loaded = true; $('load').hidden = true; $('status').textContent = busy() ? 'กำลังพากย์' : 'พร้อมพากย์'; }
+    else if (m.type === 'prep') { files[m.key]?.(m); delete files[m.key]; }
+    else if (m.type === 'file') { files[m.id]?.(m.blob); delete files[m.id]; }
+    else {
+      if (m.type === 'error' && m.key && files[m.key]) { files[m.key](m); delete files[m.key]; return; }
+      const l = lines.find(l => l.id === m.id);
+      if (!l) { if (files[m.id]) { delete files[m.id]; $('note').textContent = 'สร้างไฟล์ไม่สำเร็จ: ' + m.message; btn(); } return; }
+      if (m.type === 'progress') { l.done = m.done; l.total = m.total; l.busy = true; }
+      if (m.type === 'done' && l.state === 'wait') { if (l.url) URL.revokeObjectURL(l.url); l.wav = m.wav; l.sec = m.seconds; l.url = URL.createObjectURL(new Blob([m.wav], { type: 'audio/wav' })); l.state = 'ok'; if (lines[0] === l && !now) start(l.url, 'r' + l.id); }
+      if (m.type === 'error') { l.state = 'err'; l.msg = m.message; $('load').hidden = true; }
+      row(l); btn();
+      if (!busy()) { const s = lines.reduce((a, l) => a + (l.sec || 0), 0); $('status').textContent = 'พากย์เสร็จแล้ว'; $('note').textContent = `${lines.filter(l => l.url).length} บรรทัด รวม ${time(s)}`; }
+    }
+  };
+  return W;
+}
+const time = s => s < 60 ? s.toFixed(1) + ' วินาที' : `${s / 60 | 0} นาที ${Math.round(s % 60)} วินาที`;
+function fail(msg) { lines.forEach(l => { if (l.state === 'wait') l.state = 'err', l.msg = 'ยังไม่ได้สร้าง'; row(l); }); $('err').textContent = msg; $('load').hidden = true; btn(); }
+function row(l) {
+  const r = document.querySelector(`.r[data-id="${l.id}"]`); if (!r) return;
+  r.querySelector('.play').disabled = !l.url || l.state === 'wait'; r.querySelector('[data-again]').disabled = l.state === 'wait'; r.querySelector('[data-one]').disabled = !l.url;
+  r.querySelector('small').textContent = (l.who ? l.who + ' · ' : '') + V[l.voice].name + (nat() && l.mood ? ' ' + N.MOODS[l.mood][0] : '') + ' · ' + (l.state === 'ok' ? time(l.sec) : l.state === 'err' ? l.msg : l.busy ? 'กำลังพากย์' + (l.total > 1 ? ` ${l.done + 1}/${l.total}` : '') : 'รอคิว');
+}
+let halt = null;
+const busyText = f => `กำลังโหลดเสียงธรรมชาติ ${Math.floor(f * 100)}% ทำครั้งแรกครั้งเดียว`;
+async function ready() {
+  if (loaded === 'n') return true;
+  try {
+    await N.load(f => { $('load').hidden = false; $('load').firstChild.style.width = f * 100 + '%'; $('status').textContent = f < 1 ? busyText(f) : 'กำลังเตรียมเสียงธรรมชาติ'; });
+    loaded = 'n'; $('load').hidden = true; return true;
+  } catch (e) {
+    console.error(e); fail(/fetch|network/i.test(e.message) ? 'โหลดเสียงธรรมชาติไม่ครบ ตรวจอินเทอร์เน็ตแล้วกดสร้างเสียงอีกครั้ง จะโหลดต่อจากเดิม' : 'เครื่องนี้เปิดเสียงธรรมชาติไม่ได้ เลือกเสียงแบบเบาแทนได้'); $('status').textContent = 'ยังไม่ได้สร้างเสียง'; return false;
+  }
+}
+// ทำทีละบรรทัดตามลำดับ
+async function natural(ls, fix) {
+  const me = halt = new AbortController();
+  if (!await ready() || me.signal.aborted) return;
+  $('status').textContent = 'กำลังพากย์';
+  for (const l of ls) {
+    if (me.signal.aborted) return;
+    try {
+      const key = 'p' + ++uid, r = await new Promise(ok => { files[key] = ok; worker().postMessage({ type: 'prep', key, text: l.text, fix }); });
+      if (r.type === 'error') throw Error(r.message);
+      if (!r.passages.length) throw Error('ไม่มีคำให้อ่านในบรรทัดนี้');
+      const wavs = [], seed = Math.random() * 2 ** 32 >>> 0;
+      for (const [i, p] of r.passages.entries()) { l.busy = true; l.done = i; l.total = r.passages.length; row(l); wavs.push(await N.say(p, V[l.voice].vec || V[l.voice].id, { mood: l.mood, speed: st.speed, seed, signal: me.signal })); }
+      worker().postMessage({ type: 'join', id: l.id, wavs });
+    } catch (e) { if (me.signal.aborted) return; console.error(e); l.state = 'err'; l.msg = e.message; row(l); btn(); if (!busy()) $('status').textContent = 'พากย์เสร็จแล้ว'; }
+  }
+}
+const fixes = () => st.fix.split('\n').map(s => s.split('=').map(x => x.trim())).filter(x => x[0] && x[1]).sort((a, b) => b[0].length - a[0].length);
+$('go').onclick = () => {
+  if (busy()) { halt?.abort(); W?.postMessage({ type: 'cancel', run }); lines.forEach(l => { if (l.state === 'wait') { l.state = l.url ? 'ok' : 'err'; l.msg = 'หยุดแล้ว'; row(l); } }); $('status').textContent = 'หยุดแล้ว'; return btn(); }
+  stop(); $('err').textContent = ''; $('note').textContent = '';
+  const p = parse(), w = worker(), fix = fixes();
+  // บรรทัดที่ไม่เปลี่ยนใช้เสียงเดิม ไม่ต้องรอใหม่
+  const old = lines; run++;
+  lines = p.map(x => { const voice = x.who ? st.cast[x.who] : st.voice, mood = nat() ? x.mood ?? st.mood : '', key = JSON.stringify([x.text, V[voice].id, st.speed, st.fix, mood, st.mode]), i = old.findIndex(o => o.key === key && o.url); return i >= 0 ? { ...old.splice(i, 1)[0], who: x.who } : { ...x, id: 'l' + ++uid, voice, mood, key, state: 'wait' }; });
+  old.forEach(o => o.url && URL.revokeObjectURL(o.url));
+  $('res').hidden = false;
+  $('list').innerHTML = lines.map(l => `<div class="r" data-id="${l.id}"><button class="play" aria-label="ฟัง">${ico(PLAY)}</button>${face(V[l.voice], 'f')}<div><p>${esc(l.text)}</p><small></small></div><div class="x"><button class="btn" data-again>พูดใหม่</button><button class="btn" data-one>MP3</button></div></div>`).join('');
+  lines.forEach(row); btn();
+  if (busy()) send(lines.filter(l => l.state === 'wait'), w, fix);
+};
+function send(ls, w, fix) {
+  if (nat()) return natural(ls, fix);
+  ls.forEach(l => w.postMessage({ type: 'say', id: l.id, run, text: l.text, voice: l.voice, speed: st.speed, fix }));
+  $('status').textContent = loaded ? 'กำลังพากย์' : 'กำลังโหลดตัวสร้างเสียง';
+}
+$('list').onclick = e => { const r = e.target.closest('.r'), l = r && lines.find(l => l.id === r.dataset.id); if (l && e.target.closest('[data-again]') && !busy()) { stop(); run++; l.state = 'wait'; l.busy = false; row(l); btn(); return send([l], worker(), fixes()); }
+  if (!l?.url || l.state === 'wait') return;
+  if (e.target.closest('.play')) { $('all').dataset.on = ''; now === 'r' + l.id ? stop() : start(l.url, 'r' + l.id); } else if (e.target.closest('[data-one]')) out('mp3', [l], `${l.who || V[l.voice].name}_${l.text.slice(0, 20)}`); };
+$('all').onclick = () => { if ($('all').dataset.on && now) { $('all').dataset.on = ''; return stop(); } const q = lines.filter(l => l.url), f = q.shift(); $('all').dataset.on = '1'; start(f.url, 'r' + f.id, q); };
+
+/* ดาวน์โหลด */
+const dl = self.claude?.use ? self.claude.use('downloads').catch(() => null) : null;
+async function out(format, ls, name) {
+  const id = 'f' + ++uid; $('note').textContent = 'กำลังทำไฟล์'; for (const i of ['mp3', 'zip']) $(i).disabled = true;
+  const blob = await new Promise(r => { files[id] = r; worker().postMessage({ type: 'export', id, format, gap: .4, lines: ls.map(l => ({ wav: l.wav, text: l.text, name: l.who || V[l.voice].name })) }); });
+  const filename = name.replace(/[\\/:*?"<>|]/g, '').trim() + '.' + format; let msg = '';
+  try {
+    if (dl) { const d = await dl; if (!d) throw { code: 'unavailable' }; await d.save({ filename, data: blob }); msg = 'บันทึกไฟล์แล้ว'; }
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); msg = 'กำลังดาวน์โหลด ' + filename; }
+  } catch (e) { msg = { declined: 'ยังไม่ได้บันทึกไฟล์', rate_limited: 'มีหน้าต่างบันทึกเปิดอยู่ รอสักครู่แล้วลองใหม่', host_unavailable: 'แอปนี้บันทึกไฟล์ไม่ได้ เปิดหน้านี้ในเบราว์เซอร์แทน' }[e.code] || 'บันทึกไฟล์จากหน้านี้ไม่ได้ เปิดด้วยบัญชีเจ้าของหน้าใน claude.ai'; }
+  $('note').textContent = msg; btn();
+}
+$('mp3').onclick = () => out('mp3', lines.filter(l => l.url), 'เสียงพากย์');
+$('zip').onclick = () => out('zip', lines.filter(l => l.url), 'เสียงพากย์');
+
+/* แบบเสียง อารมณ์ เสียงของตัวเอง */
+$('mood').innerHTML = Object.entries(N.MOODS).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('');
+$('mood').onchange = () => { st.mood = $('mood').value; save(); };
+function mode() {
+  $('mode').value = st.mode; $('mode').options[0].disabled = !gpu; $('mode').parentNode.hidden = hosted; $('ml').hidden = !nat(); $('ownd').hidden = !nat();
+  if (!nat() && st.voice >= BASE) st.voice = 0;
+  $('hint').textContent = nat() ? 'เสียงธรรมชาติโหลดครั้งแรกราว 920 MB แล้วเก็บไว้ในเครื่อง ใส่อารมณ์รายบรรทัดได้ เช่น เรย์ (โกรธ): หยุดนะ' : gpu ? 'เสียงแบบเบาโหลดราว 98 MB เสียงเรียบกว่า เหมาะกับมือถือ' : hosted ? 'หน้านี้มีเฉพาะเสียงแบบเบา เสียงธรรมชาติกับการสั่งอารมณ์อยู่ในห้องพากย์ฉบับเปิดบนคอมพิวเตอร์' : 'เบราว์เซอร์นี้ใช้เสียงธรรมชาติไม่ได้ เปิดด้วย Chrome หรือ Edge บนคอมพิวเตอร์จะได้เสียงที่เหมือนคนกว่า';
+  cast();
+}
+$('mode').onchange = () => { if (busy()) $('go').click(); stop(); st.mode = $('mode').value; save(); mode(); };
+const mine = () => { $('mine').innerHTML = st.own.map(o => `<div class="bar"><b>${esc(o.name)}</b><button class="btn" data-del="${o.id}">ลบเสียง</button></div>`).join(''); };
+$('mine').onclick = e => { const id = e.target.dataset.del; if (!id || busy()) return; const b = e.target; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'แตะอีกครั้งเพื่อลบ'; return; }
+  const i = V.findIndex(v => v.id === id); V.splice(i, 1); st.own = st.own.filter(o => o.id !== id); if (st.voice === i) st.voice = 0; else if (st.voice > i) st.voice--;
+  for (const k in st.cast) if (st.cast[k] === i) delete st.cast[k]; else if (st.cast[k] > i) st.cast[k]--;
+  lines.filter(l => l.voice === i).forEach(l => l.url && URL.revokeObjectURL(l.url)); lines = lines.filter(l => l.voice !== i); lines.forEach(l => { if (l.voice > i) l.voice--; });
+  document.querySelectorAll('.r').forEach(r => lines.some(l => l.id === r.dataset.id) || r.remove()); save(); mine(); cast(); btn(); };
+$('own').onsubmit = async e => {
+  e.preventDefault(); if (busy() || $('ob').disabled) return; const f = $('of').files[0]; $('ob').disabled = true; $('om').textContent = 'กำลังฟังเสียง';
+  try {
+    if (!await ready()) throw Error('เปิดเสียงธรรมชาติไม่ได้'); $('status').textContent = 'พร้อมพากย์';
+    const vec = await N.learn(f, p => { $('om').textContent = p < 1 ? `กำลังโหลดตัวฟังเสียง ${Math.floor(p * 100)}%` : 'กำลังฟังเสียง'; });
+    const o = { id: 'own' + Date.now().toString(36), name: $('on').value.trim() || 'เสียงฉัน', vec }; st.own.push(o); addOwn(o); st.voice = V.length - 1; save(); mine(); cast(); $('own').reset(); $('om').textContent = `เพิ่ม ${o.name} แล้ว เลือกไว้ให้แล้วด้านบน`;
+  } catch (x) { $('om').textContent = x.message; }
+  $('ob').disabled = false;
+};
+
+$('mood').value = st.mood = N.MOODS[st.mood] ? st.mood : '';
+mode(); mine();
+$('text').value = st.text; $('speed').value = st.speed; $('sv').value = st.speed + 'x'; $('fix').value = st.fix; names(); paint(); btn(); grow(); document.fonts?.ready.then(grow);
+</script>
+</body>
+</html>
