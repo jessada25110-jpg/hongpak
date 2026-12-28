@@ -14,3 +14,5 @@ voices-natural.json: voice vectors of synthetic voices designed with VoxCPM2 (Op
 samples/new-home.mp3, samples/new-father-son.mp3: AI-generated audio, published under the Creator Use Grant of the
   Boson Higgs TTS 3 Research and Non-Commercial License. This audio was created with Boson AI's Higgs Audio
   https://www.boson.ai/higgs-audio (the model itself is not part of this site)
+
+anim/Mitr-SemiBold.ttf: Mitr, Cadson Demak, SIL Open Font License 1.1 (anim/Mitr-OFL.txt)

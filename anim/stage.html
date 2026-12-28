@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="th"><meta charset="utf-8">
+<style>@font-face{font-family:Mitr;font-weight:600;src:url(Mitr-SemiBold.ttf)}body{margin:0;background:#000}svg{display:block}</style>
+<body><div id="s"></div>
+<script type="module">
+// render.mjs เรียก setup แล้ว show(t) ทีละเฟรม
+self.setup = async ep => {
+  self.TL = await (await fetch(ep + '/timeline.json')).json();
+  await document.fonts.load('600 60px Mitr', 'กA');
+  self.frame = (await import(`./${ep}/scene.js`)).default(TL);
+};
+self.show = t => { document.getElementById('s').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${frame(t)}</svg>`; };
+</script></body></html>
