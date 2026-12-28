@@ -10,3 +10,7 @@ natural/: ZONOS3-Mini, Copyright (c) 2026 Zyphra, Inc.
   engine.js, worker.js, codec-worker.js: built from github.com/Zyphra/ZONOS3-Mini servers/web, MIT (natural/LICENSE.txt),
   changed: weight loader reads split files, speech editing and extra decoders removed
 voices-natural.json: voice vectors of synthetic voices designed with VoxCPM2 (OpenBMB, Apache-2.0), not of real people
+
+samples/new-home.mp3, samples/new-father-son.mp3: AI-generated audio, published under the Creator Use Grant of the
+  Boson Higgs TTS 3 Research and Non-Commercial License. This audio was created with Boson AI's Higgs Audio
+  https://www.boson.ai/higgs-audio (the model itself is not part of this site)

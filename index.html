@@ -52,6 +52,7 @@ select{min-height:44px;border:2px solid var(--line);border-radius:12px;backgroun
 details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;min-height:32px;font-weight:500}
 #fix{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 14px;margin-top:10px}
 .dim{color:var(--dim);font-size:15px}
+.new{margin-bottom:30px}.new h2+p{margin:2px 0 12px}.new .r{grid-template-columns:48px minmax(0,1fr) auto;align-items:start}.new b{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500;display:block}.new time{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums;padding-top:12px}.new a{color:inherit;overflow-wrap:anywhere}
 @media(max-width:720px){.cast{grid-template-columns:repeat(4,1fr);row-gap:2px}#own{grid-template-columns:1fr}.who[aria-checked=true]::after{display:none}.who svg{width:72px}h1{font-size:30px}.go{width:100%;margin:0}.w{padding:0 16px}.r{grid-template-columns:48px minmax(0,1fr) auto}.r svg.f{display:none}.r .x{grid-column:2/-1}.r .btn{min-height:44px;padding:6px 16px}.say{padding:16px}h2{width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -76,6 +77,13 @@ details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;m
   </div>
 </div></section>
 <section class="out"><div class="w">
+  <div class="new" id="new">
+    <h2>ตัวอย่างเสียงใหม่</h2>
+    <p class="dim">กดฟังได้เลย เสียงชุดนี้ทำไว้ล่วงหน้า ยังพิมพ์บทเองบนเว็บไม่ได้</p>
+    <div class="r"><button class="play" data-src="samples/new-home.mp3" aria-label="ฟัง กลับถึงบ้าน"></button><p><b>กลับถึงบ้าน</b>ผมกลับมาแล้วนะแม่ วันนี้รถติดมากเลย กว่าจะถึงบ้านก็มืดพอดี แม่กินข้าวหรือยัง</p><time>0:06</time></div>
+    <div class="r"><button class="play" data-src="samples/new-father-son.mp3" aria-label="ฟัง ฉากพ่อลูก"></button><p><b>ฉากพ่อลูก</b>พยาบาล: คุณบอลใช่ไหมคะ คุณพ่อเป็นลมที่ป้อมยามตอนตีสี่ ตอนนี้อาการหนักค่ะ<br>ลูก: ป้อมยามอะไรครับ พ่อเลิกทำงานกลางคืนไปแล้วนี่<br>พยาบาล: คุณพ่อเป็นยามที่มหาลัยตอนกลางวัน กลางคืนไปเฝ้าโรงงานต่อ<br>ลูก: ผมเรียนจบตั้งเจ็ดปีแล้ว พ่อยังทำอยู่ทำไม<br>พยาบาล: คุณพ่อบอกว่า เก็บไว้ให้ลูก เผื่อลูกลำบาก<br>พ่อ: มาแล้วเหรอลูก พ่อขอโทษนะลูก วันนั้นพ่อแต่งตัวไม่ดี ทำให้ลูกอายเพื่อน<br>ลูก: ไม่ใช่พ่อ ผมต่างหากที่ต้องขอโทษ ผมขอโทษครับพ่อ</p><time>0:33</time></div>
+    <p class="dim">เสียงสองคลิปนี้สร้างด้วย AI<br>This audio was created with Boson AI's Higgs Audio — <a href="https://www.boson.ai/higgs-audio" rel="noopener">https://www.boson.ai/higgs-audio</a></p>
+  </div>
   <div id="res" hidden>
     <div class="bar"><h2>เสียงของคุณ</h2><button class="btn" id="all">ฟังทั้งหมด</button><button class="btn" id="mp3">โหลด MP3</button><button class="btn" id="zip">โหลด ZIP แยกบรรทัด + ซับ</button></div>
     <p class="dim" id="note" role="status"></p>
@@ -93,6 +101,21 @@ details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;m
   </details>
   <p class="dim">เสียงสร้างในเครื่องของคุณ บทไม่ถูกส่งออกไปไหน<br>เสียงธรรมชาติจาก ZONOS3-Mini ของ Zyphra เสียงแบบเบาจาก Kokoro และ FastThaiG2P ของ Amazon สัญญาอนุญาต Apache-2.0 และ MIT ใช้กับงานที่หารายได้ได้</p>
 </div></section>
+<script>
+/* ปุ่มฟังของตัวอย่างเสียงใหม่ ทำงานได้เองแม้ส่วนอื่นยังโหลดไม่เสร็จ */
+(() => {
+  const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, a = new Audio(); let on = null;
+  const show = b => { if (on) on.innerHTML = icon('M6 3v18l15-9z'); on = b; if (b) b.innerHTML = icon('M5 5h14v14H5z'); };
+  const stop = () => { a.pause(); show(null); };
+  a.onended = stop;
+  document.querySelectorAll('#new .play').forEach(b => {
+    b.innerHTML = icon('M6 3v18l15-9z');
+    b.onclick = () => { if (on === b) return stop(); a.src = b.dataset.src; show(b); a.play().catch(() => { if (on === b) stop(); }); };
+  });
+  /* กดปุ่มเสียงอื่นในหน้า ให้หยุดตัวอย่างนี้ก่อน */
+  addEventListener('click', e => { if (on && !e.target.closest('#new') && e.target.closest('button')) stop(); });
+})();
+</script>
 <script type="module">
 import * as N from './natural.js?v=2';
 import { guess } from './feel.js?v=2';
