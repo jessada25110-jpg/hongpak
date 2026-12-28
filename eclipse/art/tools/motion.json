@@ -231,5 +231,195 @@
   "t": 1000,
   "s": 4,
   "p": "A black wolf monster with glowing red eyes leaps off the water, jumps through the air with claws spread and jaws wide open, crashing into the camera, water explodes. Dynamic full body motion, dramatic lighting, dark flooded tunnel, detailed anime style."
+ },
+ {
+  "n": "v_far",
+  "i": "img/n_wolffar.png",
+  "t": 965,
+  "shake": 2,
+  "cam": [
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1.12
+   ]
+  ],
+  "p": "A giant black spiky wolf monster with glowing red eyes stomps slowly forward toward the camera, step by step, lowering its head, growling, spikes bristling, water rippling under its heavy paws. Dark flooded tunnel, blue shadows, detailed anime style, dynamic motion."
+ },
+ {
+  "n": "v_clash",
+  "i": "img/n_clash2.png",
+  "t": 975,
+  "shake": 5,
+  "cam": [
+   [
+    0,
+    0,
+    1.05
+   ],
+   [
+    -0.03,
+    0,
+    1.15
+   ]
+  ],
+  "p": "An anime young man with messy black hair and a high-collar black jacket on the left fights a giant black spiky wolf monster with glowing red eyes on the right, he swings his blade at its jaws, the wolf bites and shakes its head violently, pushing him back, sparks and water flying. Dark flooded tunnel, blue shadows, detailed anime style, dynamic motion."
+ },
+ {
+  "n": "v_loom",
+  "i": "img/n_loom1.png",
+  "t": 962,
+  "shake": 2,
+  "cam": [
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    -0.02,
+    1.15
+   ]
+  ],
+  "p": "A giant black spiky wolf monster with glowing red eyes steps forward and lowers its huge head toward a tiny girl in a yellow raincoat sitting on the ground with her back to the camera, opening its jaws, breath steam, she trembles. Dark flooded tunnel, blue shadows, detailed anime style, dynamic motion."
+ },
+ {
+  "n": "v_down",
+  "i": "img/n_down.png",
+  "t": 970,
+  "shake": 2,
+  "cam": [
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0.02,
+    1.15
+   ]
+  ],
+  "p": "An anime young man with messy black hair and a high-collar black jacket on his hands and knees in shallow water, breathing hard, struggles to push himself up, his arms shake, he collapses, water drips from his hair, then he lifts his head. Dark flooded tunnel, blue shadows, detailed anime style, dynamic motion."
+ },
+ {
+  "n": "v_after",
+  "i": "img/n_after.png",
+  "t": 965,
+  "c": [
+   0.5,
+   0.72,
+   1.9
+  ],
+  "cam": [
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1.08
+   ]
+  ],
+  "p": "A small girl in a yellow raincoat runs happily to an anime young man with messy black hair and a high-collar black jacket and takes his hand, her raincoat flutters, black ash floats in the air. Dark flooded tunnel, blue shadows, detailed anime style, dynamic motion."
+ },
+ {
+  "n": "v_prot",
+  "i": "img/n_protB.png",
+  "t": 962,
+  "c": [
+   0.53,
+   0.45,
+   1.45
+  ],
+  "shake": 0,
+  "cam": [
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1.12
+   ]
+  ],
+  "p": "An anime young man with messy black hair and a black jacket steps in front of a small girl in a yellow hooded raincoat, spreading his arm out to shield her, she hides behind him and grabs his jacket, both looking ahead, tense. Dark tunnel, blue shadows, detailed anime style."
+ },
+ {
+  "n": "v_who",
+  "i": "img/n_who3.png",
+  "t": 955,
+  "shake": 0,
+  "cam": [
+   [
+    0,
+    0.01,
+    1
+   ],
+   [
+    0,
+    0.03,
+    1.12
+   ]
+  ],
+  "p": "Close-up of an anime boy with wet messy black hair and dark gray eyes, he blinks slowly, tilts his head, his lips move as he speaks softly with a confused empty stare, water drips down his face. Dark tunnel, blue shadows, detailed anime style."
+ },
+ {
+  "n": "v_nina",
+  "i": "img/s6_nina.png",
+  "t": 960,
+  "c": [
+   0.5,
+   0.3,
+   1.7
+  ],
+  "shake": 1,
+  "cam": [
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1.1
+   ]
+  ],
+  "p": "A small anime girl with brown hair in a yellow hooded raincoat lowers her hands from her face and shouts, crying, mouth opening wide, tears flying, trembling, looking toward the camera. Dark tunnel, blue shadows, detailed anime style."
+ },
+ {
+  "n": "v_prot2",
+  "i": "img/n_protB.png",
+  "t": 958,
+  "c": [
+   0.53,
+   0.36,
+   1.22
+  ],
+  "shake": 0,
+  "cam": [
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1.12
+   ]
+  ],
+  "p": "An anime young man with messy black hair and a black jacket steps in front of a small girl in a yellow hooded raincoat, spreading his arm out to shield her, she hides behind him and grabs his jacket, both looking ahead, tense. Dark tunnel, blue shadows, detailed anime style."
  }
 ]
