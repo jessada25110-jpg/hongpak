@@ -16,3 +16,4 @@ samples/new-home.mp3, samples/new-father-son.mp3: AI-generated audio, published 
   https://www.boson.ai/higgs-audio (the model itself is not part of this site)
 
 anim/Mitr-SemiBold.ttf: Mitr, Cadson Demak, SIL Open Font License 1.1 (anim/Mitr-OFL.txt)
+anim/ep01/voice/: AI-generated speech made with VoxCPM2 (OpenBMB, Apache-2.0) from this site's synthetic character voices

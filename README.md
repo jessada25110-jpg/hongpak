@@ -13,6 +13,7 @@
 
 คลิปแนวตั้ง 1080x1920 ใช้ตัวละครและเสียงจากห้องพากย์ ต้องมี Node, Playwright และ ffmpeg
 
-- `node anim/voice.mjs ep01` พากย์ตามบทใน `anim/ep01/script.json` แล้ว `node anim/render.mjs ep01` ทำเป็น `ep01.mp4`
+- พากย์ตามบทใน `anim/ep01/script.json`: `python anim/voice.py ep01` (VoxCPM2 เสียงเป็นธรรมชาติ รันบน CPU ได้ ทำหลายเทคไว้ใน `takes/` เลือกเทคที่ดีไปวางใน `voice/`) หรือ `node anim/voice.mjs ep01` (แบบเบา เร็วแต่แข็ง เขียนทับ `voice/`)
+- `node anim/render.mjs ep01` ทำเป็น `ep01.mp4`
 - เปลี่ยนสินค้าในฉากชวนซื้อ: ใส่ชื่อที่ `product` และรูปที่ `image` (เช่น `ep01/product.png`)
 - ใช้เสียงธรรมชาติแทน: วาง WAV 16 บิตทับไฟล์ชื่อเดิมใน `anim/ep01/voice/` จังหวะเรื่องและปากจะขยับตามเอง
