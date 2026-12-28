@@ -1,0 +1,235 @@
+[
+ {
+  "n": "run",
+  "i": "img/m_run.png",
+  "t": 900,
+  "shake": 5,
+  "cam": [
+   [
+    0,
+    0.02,
+    1.02
+   ],
+   [
+    0,
+    -0.03,
+    1.3
+   ]
+  ],
+  "p": "Anime boy with messy black hair and black jacket sprints toward the camera through a flooded tunnel, arms pumping, shouting, hair whipping, water exploding around him, black debris flying past, fast camera shake."
+ },
+ {
+  "n": "hounds",
+  "i": "img/m_hounds.png",
+  "t": 960,
+  "shake": 5,
+  "cam": [
+   [
+    0,
+    0,
+    1.0
+   ],
+   [
+    0,
+    0.02,
+    1.45
+   ]
+  ],
+  "p": "A huge black wolf monster with glowing red eyes gallops at full speed toward the camera through a flooded tunnel, legs running, jaws snapping open, lunging at the viewer, water splashing violently."
+ },
+ {
+  "n": "ryu",
+  "i": "img/m_ryu.png",
+  "t": 960,
+  "shake": 6,
+  "cam": [
+   [
+    0,
+    0,
+    1.05
+   ],
+   [
+    -0.06,
+    0,
+    1.3
+   ]
+  ],
+  "p": "Muscular anime man with short brown hair and black tactical vest throws a powerful punch with his armored fist, his arm swings forward fast, smashing a black wolf monster, huge impact, water explodes, monster shatters into black fragments."
+ },
+ {
+  "n": "slash",
+  "i": "img/m_slash.png",
+  "t": 960,
+  "shake": 6,
+  "cam": [
+   [
+    0.03,
+    0,
+    1.0
+   ],
+   [
+    -0.05,
+    0,
+    1.35
+   ]
+  ],
+  "p": "Anime boy with messy black hair and black jacket seen from behind leaps and spins, swinging a glowing blade in a wide arc, a golden slash of light cuts through a giant black shadow monster, water and sparks explode, very fast movement."
+ },
+ {
+  "n": "run2",
+  "i": "img/m_run.png",
+  "t": 965,
+  "shake": 6,
+  "cam": [
+   [
+    0,
+    0,
+    1.0
+   ],
+   [
+    0,
+    -0.03,
+    1.4
+   ]
+  ],
+  "p": "Anime boy with messy black hair and black jacket sprints at full speed toward the camera through a flooded tunnel, arms pumping, legs running, shouting, hair whipping, water exploding with every step, black debris flying past."
+ },
+ {
+  "n": "dodge",
+  "i": "img/m_dodge.png",
+  "t": 960,
+  "shake": 6,
+  "c": [
+   0.3,
+   0.5,
+   1.55
+  ],
+  "cam": [
+   [
+    0.12,
+    0,
+    1.05
+   ],
+   [
+    -0.12,
+    0,
+    1.2
+   ]
+  ],
+  "p": "Anime boy with messy black hair and black jacket slides fast across shallow water on one hand, dodging, then springs up holding a short knife, red light trails, a giant black claw smashes down behind him, water splashes."
+ },
+ {
+  "n": "luna",
+  "i": "img/m_luna.png",
+  "t": 955,
+  "shake": 4,
+  "cam": [
+   [
+    0,
+    0,
+    1.0
+   ],
+   [
+    0,
+    0.02,
+    1.3
+   ]
+  ],
+  "p": "Anime girl with silver hair, blue eyes and long dark coat thrusts her white-gloved palm toward the camera then clenches it into a fist, black rocks shoot past her and crash down, coat and hair whipping in shockwave wind."
+ },
+ {
+  "n": "mourner",
+  "i": "img/s7_mourner.png",
+  "t": 965,
+  "shake": 7,
+  "cam": [
+   [
+    0,
+    0.05,
+    1.0
+   ],
+   [
+    0,
+    0.1,
+    1.4
+   ]
+  ],
+  "p": "A giant faceless black cloaked monster lunges toward the camera, whipping its long black tentacle arms forward and smashing the ground, ribbons thrashing, golden sparks, shockwave, debris flying."
+ },
+ {
+  "n": "eye",
+  "i": "img/s10_eye_f.png",
+  "t": 940,
+  "shake": 3,
+  "cam": [
+   [
+    0,
+    0,
+    1.1
+   ],
+   [
+    0.06,
+    0.14,
+    1.6
+   ]
+  ],
+  "p": "Close-up of an anime boy with wet black hair, one golden glowing eye flares brightly, he raises his head and glares with rage, clenching teeth, black veins spread on his face, water drops flying, hair blowing."
+ },
+ {
+  "n": "slash2",
+  "i": "img/m_slash.png",
+  "t": 965,
+  "s": 7,
+  "flip": 1,
+  "shake": 6,
+  "cam": [
+   [
+    0,
+    0.03,
+    1.3
+   ],
+   [
+    0,
+    0,
+    1.0
+   ]
+  ],
+  "p": "Anime boy with messy black hair and black jacket charges through the water and jumps high into the air toward a giant black shadow monster with a glowing golden eye, stabbing it with a blade, blinding golden explosion, shockwave, water bursts everywhere."
+ },
+ {
+  "n": "ryuA",
+  "i": "img/m_ryu.png",
+  "t": 1000,
+  "p": "A muscular anime man with short brown hair and a black tactical vest pulls his fist back, then throws a fast heavy punch straight at a black wolf monster, his whole body rotates, the monster is blasted away and shatters, water explodes. Dynamic full body motion, dramatic lighting, dark flooded tunnel, detailed anime style."
+ },
+ {
+  "n": "slashA",
+  "i": "img/m_dodge.png",
+  "t": 1000,
+  "c": [
+   0.3,
+   0.5,
+   1.35
+  ],
+  "p": "An anime boy with messy black hair, black eyes and a high-collar black jacket springs up from a crouch, spins around and slashes his short knife across the frame twice in quick wide arcs, red light trails follow the blade, water sprays. Dynamic full body motion, dramatic lighting, dark flooded tunnel, detailed anime style."
+ },
+ {
+  "n": "runA",
+  "i": "img/m_run.png",
+  "t": 1000,
+  "p": "An anime boy with messy black hair, black eyes and a high-collar black jacket runs fast toward the camera, arms and legs pumping, then leaps high into the air over the camera, shouting, water splashing under his feet. Dynamic full body motion, dramatic lighting, dark flooded tunnel, detailed anime style."
+ },
+ {
+  "n": "leapA",
+  "i": "img/m_slash.png",
+  "t": 1000,
+  "p": "An anime boy with messy black hair, black eyes and a high-collar black jacket seen from behind runs forward and jumps high toward a giant black shadow monster, swinging a short knife down onto it, golden explosion of sparks, the monster recoils. Dynamic full body motion, dramatic lighting, dark flooded tunnel, detailed anime style."
+ },
+ {
+  "n": "wolfA",
+  "i": "img/m_hounds.png",
+  "t": 1000,
+  "s": 4,
+  "p": "A black wolf monster with glowing red eyes leaps off the water, jumps through the air with claws spread and jaws wide open, crashing into the camera, water explodes. Dynamic full body motion, dramatic lighting, dark flooded tunnel, detailed anime style."
+ }
+]

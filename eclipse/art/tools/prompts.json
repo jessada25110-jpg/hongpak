@@ -98,5 +98,53 @@
   1024,
   "1boy, solo, male focus, original, messy short black hair, black eyes, determined, black high collar jacket, small silver voice recorder necklace, bandaged wrist, upper body, looking at viewer, rain, tunnel, amber backlight, dark theme",
   1
+ ],
+ [
+  "m_slash",
+  1216,
+  704,
+  "1boy, male focus, messy short black hair, black high collar jacket, glowing golden eye, leaping, swinging short knife, dynamic pose, motion blur, black ink trail, water splash, giant black shadow monster in front, dark flooded tunnel, golden light, dynamic angle, action",
+  3,
+  "chibi, looking at viewer, standing"
+ ],
+ [
+  "m_dodge",
+  1216,
+  704,
+  "1boy, male focus, messy short black hair, black high collar jacket, black eyes, sliding on shallow water, crouching, one hand on ground, dodging, holding short knife, huge black claw smashing down beside him, debris, water splash, dark tunnel, red light, dynamic angle, action",
+  3,
+  "chibi, looking at viewer, standing"
+ ],
+ [
+  "m_ryu",
+  1216,
+  704,
+  "1boy, male focus, short brown hair, scar on cheek, muscular, sleeveless black tactical vest, metal vambraces, punching black armored wolf monster, impact, shattering shell, water splash, flooded subway platform, dynamic angle, action",
+  2,
+  "chibi, looking at viewer, standing"
+ ],
+ [
+  "m_luna",
+  1216,
+  704,
+  "1girl, solo, medium silver hair, blue eyes, long charcoal coat, white gloves, outstretched hand toward viewer, floating rubble, cracked ground, hair floating upward, dark underground hall, serious, dynamic angle, action",
+  2,
+  "chibi"
+ ],
+ [
+  "m_hounds",
+  1216,
+  704,
+  "no humans, pack of black armored wolf monsters, eyeless, golden rim light, running toward viewer, flooded dark subway tunnel, water splash, flashlight beams, motion, horror",
+  1,
+  "cute, dog"
+ ],
+ [
+  "m_run",
+  1216,
+  704,
+  "1boy, male focus, messy short black hair, black high collar jacket, black eyes, running toward viewer, desperate, shouting, sweat, dark subway tunnel, debris flying, huge black ribbon monster chasing behind, water splash, dynamic angle, action",
+  2,
+  "chibi"
  ]
 ]
