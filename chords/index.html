@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>รวมคอร์ดกีตาร์</title>
+<meta name="claude:search" content="เว็บรวมเพลงพร้อมคอร์ดกีตาร์ภาษาไทย ค้นหาเพลง เปลี่ยนคีย์ ใส่คาโป้ ดูรูปจับคอร์ด กดฟังเสียงคอร์ด เลื่อนเนื้ออัตโนมัติ เก็บเพลงโปรด เพิ่มเพลงเอง และค้นเพลงอื่นต่อใน Google แล้วเก็บลิงก์ไว้ได้ หน้าแรกเป็นคอกีตาร์สีฟ้าที่กดดีดได้ Thai guitar chords, chord sheets, songbook, transpose, คล้าย Ultimate Guitar">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Noto+Sans+Thai:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8fd3ee,#0f4358);--on:light-dark(#0c2733,#e2f5fc);--bg:light-dark(#fff,#0c1a20);--panel:light-dark(#e9f6fb,#142a33);--ink:light-dark(#0f2029,#e8f1f4);--dim:light-dark(#4b6069,#a3b7bf);--line:light-dark(#c3d9e1,#2c4550);--red:light-dark(#c9280f,#ff8a70);--fill:#d5301a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Thai",Thonburi,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3,button,.chip{font-family:Kanit,"Noto Sans Thai",sans-serif;font-weight:500}
+button,input,select,textarea{font-size:16px;color:inherit}input,select,textarea{font-family:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding:0 max(16px,3vw)}
+.b,select,input,textarea{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:44px;padding:6px 14px}
+.b{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.b:hover{background:var(--panel)}.go{background:var(--fill);border-color:var(--fill);color:#fff}.go:hover{background:#b32411}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage{background:var(--sky);color:var(--on);padding-top:22px;overflow:hidden}
+.stage .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.15;font-weight:600}
+.pick{gap:6px;margin:14px 0 12px}.pick button{border:0;border-radius:8px;min-width:46px;min-height:44px;background:light-dark(#ffffffa8,#ffffff1c);padding:4px 10px}
+[aria-pressed=true]{background:var(--on)!important;color:var(--sky)!important}
+#neck{display:block;width:100%;height:clamp(190px,25vw,270px);cursor:pointer}
+.find{padding-top:22px;padding-bottom:12px}#q{width:100%;font-size:18px;min-height:52px}
+.tabs{margin-top:12px}.tabs button{border:1px solid var(--line);background:none;border-radius:22px;min-height:44px;padding:4px 16px}
+.tabs [aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
+#list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:36px}
+#list li{display:flex;border-bottom:1px solid var(--line);align-items:center}
+#list a{flex:1;padding:12px 0;color:inherit;text-decoration:none}#list a:hover strong{color:var(--red)}
+#list strong{display:block;font:500 18px/1.4 Kanit,"Noto Sans Thai",sans-serif}#list small{font-size:14px;color:var(--dim);display:block}
+#list .cs{color:var(--red);font-weight:700}
+.star{border:0;background:none;width:44px;height:44px;padding:10px}.star svg{width:24px;fill:none;stroke:var(--dim);stroke-width:1.7;display:block}.star[aria-pressed=true]{background:none!important}.star[aria-pressed=true] svg{fill:var(--fill);stroke:var(--fill)}
+.none{padding:28px 0}.none p{margin-bottom:12px}
+#web{background:var(--panel);border-radius:12px;padding:18px;margin-top:22px}#web h2{font-size:20px;margin-bottom:10px;overflow-wrap:anywhere}#web form{margin-top:12px}#web-u{flex:1 1 220px}#list .x{border:0;background:none;min-height:44px;padding:4px 8px;font-size:14px;color:var(--dim)}
+footer{margin-top:44px;padding:26px 0 32px;background:var(--panel);font-size:15px}footer p{max-width:70ch;margin-bottom:12px}
+.head{background:var(--sky);color:var(--on);padding:14px 0 18px}.head .row{justify-content:space-between}.head h2{font-size:clamp(28px,4.6vw,42px);line-height:1.25;font-weight:600;margin-top:8px}
+.head .b{background:light-dark(#ffffffa8,#ffffff1c);border-color:transparent}.head .star{background:none}.head .star svg{stroke:var(--on)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:32px;padding-top:20px;padding-bottom:110px;align-items:start}
+#dia{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;position:sticky;top:16px}
+#dia button{border:0;background:var(--panel);border-radius:8px;padding:8px 4px 4px;font-size:18px;color:var(--ink)}#dia button:hover,#dia .hit{box-shadow:inset 0 0 0 2px var(--fill)}
+#dia svg{display:block;width:100px;max-width:100%;margin:auto}
+#sheet{font-size:var(--fs,18px);line-height:1.45}#sheet h3{font-size:.85em;color:var(--dim);margin:1.3em 0 .3em}#sheet h3:first-child{margin-top:0}
+.ln{margin-bottom:.35em}.ln.gap{height:.9em}.g{display:inline-block;white-space:pre}.nw{white-space:nowrap}
+.g button{display:block;border:0;background:none;padding:0 .35em 0 0;color:var(--red);font:600 .92em/1.35 Kanit,sans-serif;height:1.4em}
+.note{font-size:14px;color:var(--dim);margin-top:24px}
+#bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:8px 0;z-index:2}
+#bar .w{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.grp{display:flex;align-items:center;gap:4px;font-size:14px}.grp .b{min-width:44px;padding:4px 8px}.grp output{min-width:36px;text-align:center;font:600 18px Kanit,sans-serif}.grp select{padding:4px 6px}
+#spd{width:90px;padding:0;accent-color:var(--fill)}
+dialog{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding:20px}dialog::backdrop{background:#04121abf}
+dialog h2{font-size:26px;margin-bottom:12px}dialog label{display:block;font-size:14px;color:var(--dim)}dialog input,dialog textarea,dialog select{width:100%;color:var(--ink)}
+.f3{display:grid;grid-template-columns:2fr 2fr 1fr;gap:10px;margin-bottom:10px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px}
+textarea{height:300px;font:16px/1.5 "Noto Sans Mono","Noto Sans Thai",monospace;resize:vertical}#prev{height:300px;overflow:auto;background:var(--panel);border-radius:8px;padding:12px;--fs:16px}
+.hint{font-size:14px;color:var(--dim);margin-bottom:10px}.err{color:var(--red);font-weight:500}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;display:flex;gap:12px;align-items:center;z-index:5;width:max-content;max-width:calc(100vw - 32px)}#toast button{border:0;background:none;text-decoration:underline;min-height:36px}
+@media(max-width:760px){.body{grid-template-columns:minmax(0,1fr);gap:18px;padding-bottom:130px}#dia{position:static;order:-1;display:flex;overflow-x:auto;padding:2px}#dia button{flex:0 0 92px}.f2,.f3{grid-template-columns:minmax(0,1fr)}textarea{height:210px}#prev{height:160px}#bar .w{gap:6px 4px}#bar .grp:nth-child(2){display:contents}#easy{order:1;padding:4px 8px;font-size:14px}#capo{order:2;padding:4px 6px}#bar .grp:nth-child(4){order:3}#bar output{min-width:32px}#spd{width:76px}#play{font-size:15px}}
+</style>
+</head>
+<body>
+<main id="home">
+<header class="stage"><div class="w"><div class="top"><h1>รวมคอร์ดกีตาร์</h1><button class="b go" id="add">เพิ่มเพลง</button></div>
+<div class="row pick" id="pick" role="group" aria-label="เลือกคอร์ดบนคอกีตาร์"></div></div>
+<svg id="neck" role="button" tabindex="0" aria-label="ดีดคอร์ดที่เลือก"></svg></header>
+<section class="w find"><input id="q" type="search" placeholder="พิมพ์ชื่อเพลงอะไรก็ได้ หรือศิลปิน เนื้อร้อง คอร์ด" aria-label="ค้นหาเพลง">
+<div class="row tabs" id="tabs" role="group" aria-label="หมวดเพลง"></div></section>
+<section class="w"><ul id="list"></ul><div class="none" id="none" hidden></div>
+<div id="web" hidden><h2 id="web-t"></h2><div class="row" id="web-l"></div>
+<form class="row" id="web-f"><input id="web-u" type="url" inputmode="url" placeholder="เจอแล้ว วางลิงก์หน้าเพลงที่นี่" aria-label="ลิงก์หน้าเพลง"><button class="b go">เก็บลิงก์</button><button type="button" class="b" data-new>พิมพ์คอร์ดเอง</button></form><p class="err" id="web-e" role="alert"></p></div></section>
+<footer><div class="w"><p>เพลงที่มากับเว็บเป็นเพลงพื้นบ้านและเพลงที่หมดลิขสิทธิ์แล้ว เพลงอื่นคุณเพิ่มเองได้ เพลงที่เพิ่มเก็บอยู่ในเบราว์เซอร์นี้เท่านั้น จึงควรสำรองไว้</p>
+<div class="row"><button class="b" id="exp">คัดลอกข้อมูลสำรอง</button><button class="b" id="imp">กู้คืนจากข้อมูลสำรอง</button></div></div></footer>
+</main>
+<main id="song" hidden>
+<header class="head"><div class="w"><div class="row"><a class="b" href="#home">กลับไปรายการเพลง</a><span class="row" id="acts"></span></div><h2 id="ttl"></h2><p id="art"></p></div></header>
+<div class="w body"><article><div id="sheet"></div><p class="note" id="note"></p></article><aside id="dia" aria-label="รูปจับคอร์ด"></aside></div>
+<div id="bar"><div class="w">
+<div class="grp">คีย์ <button class="b" data-k="-1" aria-label="ลดคีย์">−</button><output id="key"></output><button class="b" data-k="1" aria-label="เพิ่มคีย์">+</button></div>
+<div class="grp"><select id="capo" aria-label="คาโป้"></select><button class="b" id="easy">คอร์ดง่าย</button></div>
+<div class="grp"><button class="b" data-f="-2" aria-label="ตัวเล็กลง">ก−</button><button class="b" data-f="2" aria-label="ตัวใหญ่ขึ้น">ก+</button></div>
+<div class="grp"><button class="b go" id="play">เลื่อนอัตโนมัติ</button><input id="spd" type="range" min="1" max="10" aria-label="ความเร็วเลื่อน"></div>
+</div></div>
+</main>
+<dialog id="ed" aria-labelledby="edt"><form id="form"><h2 id="edt"></h2>
+<div class="f3"><label>ชื่อเพลง<input id="e-title" required maxlength="120"></label><label>ศิลปิน<input id="e-artist" maxlength="120"></label><label>คีย์<input id="e-key" placeholder="ตามคอร์ดแรก" maxlength="4"></label></div>
+<p class="hint">พิมพ์คอร์ดใน [ ] หน้าคำ เช่น [C]สวัสดี หรือวางแบบคอร์ดอยู่บรรทัดบนเนื้อก็ได้ ขึ้นต้นด้วย # เพื่อตั้งชื่อท่อน</p>
+<div class="f2"><textarea id="e-text" required aria-label="เนื้อเพลงและคอร์ด" spellcheck="false"></textarea><div id="prev" aria-label="ตัวอย่าง"></div></div>
+<p class="err" id="e-err" role="alert"></p><div class="row"><button class="b go">บันทึกเพลง</button><button type="button" class="b" data-x>ยกเลิก</button></div></form></dialog>
+<dialog id="rd" aria-labelledby="rdt"><h2 id="rdt">กู้คืนเพลง</h2><p class="hint">วางข้อมูลสำรองที่คัดลอกไว้ เพลงที่มีอยู่จะไม่หาย</p><textarea id="r-text" aria-label="ข้อมูลสำรอง"></textarea><p class="err" id="r-err" role="alert"></p><div class="row"><button class="b go" id="r-go">กู้คืน</button><button class="b" data-x>ยกเลิก</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="songs.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('chords-'+k))??d}catch{return d}}
+const save=(k,v)=>{try{localStorage.setItem('chords-'+k,JSON.stringify(v));return true}catch{return false}}
+let mine=load('mine',[]),fav=load('fav',[]),set=load('set',{}),fs=load('fs',18),cur=null,tab='all'
+
+// ---- คอร์ด ----
+const SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B']
+const isC=s=>/^[A-G][#b]?(?:maj|min|m|M|dim|aug|sus|add|\+|°|[#b]?\d+|\([^)]*\))*(?:\/[A-G][#b]?)?$/.test(s)
+const num=n=>(({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[n[0]]+(n[1]=='#'?1:n[1]=='b'?11:0))%12
+const mod=n=>(n%12+12)%12
+const flat=k=>{const m=/^[A-G][#b]?m(?!aj)/.test(k),n=num(k);return(m?[2,7,0,5,10]:[5,10,3,8,1]).includes(n)}
+const shift=(c,n,f)=>isC(c)?c.replace(/^[A-G][#b]?|\/[A-G][#b]?/g,x=>{const s=x[0]=='/'?'/':'';return s+(f?FL:SH)[mod(num(x.slice(s.length))+n)]}):c
+const OPEN={C:'x32010',D:'xx0232',E:'022100',G:'320003',A:'x02220',Am:'x02210',Dm:'xx0231',Em:'022000',C7:'x32310',D7:'xx0212',E7:'020100',G7:'320001',A7:'x02020',B7:'x21202',Am7:'x02010',Dm7:'xx0211',Em7:'020000',Cmaj7:'x32000',Dmaj7:'xx0222',Fmaj7:'xx3210',Gmaj7:'320002',Amaj7:'x02120',Emaj7:'021100',Dsus4:'xx0233',Dsus2:'xx0230',Asus4:'x02230',Asus2:'x02200',Esus4:'022200',Gsus4:'330013',Cadd9:'x32030','G/B':'x20003','C/G':'332010','D/F#':'200232','Am/G':'302210','C/E':'032010',E9:'020102'}
+const EF={'':'022100',m:'022000',7:'020100',m7:'020000',maj7:'021100',sus4:'022200'}
+const AF={'':'x02220',m:'x02210',7:'x02020',m7:'x02010',maj7:'x02120',sus4:'x02230',sus2:'x02200',dim:'x0121x',6:'x02222',m6:'x02212',add9:'x02420',aug:'x03221',dim7:'x01212',m7b5:'x0101x'}
+function shape(c){
+ if(OPEN[c])return[...OPEN[c]].map(x=>x=='x'?-1:+x)
+ const m=c.match(/^([A-G][#b]?)([^/]*)/);if(!m)return null
+ let q=m[2].replace(/^min/,'m').replace('M7','maj7').replace(/^sus$/,'sus4').replace('+','aug').replace('°','dim').replace(/[()]/g,'')
+ const nm=SH[num(m[1])]+q;if(OPEN[nm])return shape(nm)
+ const o=[[EF[q],mod(num(m[1])-4)],[AF[q],mod(num(m[1])-9)]].filter(x=>x[0]).sort((a,b)=>a[1]-b[1])[0]
+ return o?[...o[0]].map(x=>x=='x'?-1:+x+o[1]):null
+}
+const easy=c=>{const s=shape(c);return s&&(s.includes(0))}
+function diagram(c){
+ const s=shape(c);if(!s)return'<svg viewBox="0 0 100 104"><text x="50" y="56" text-anchor="middle" font-size="13" fill="var(--dim)">ไม่มีรูป</text></svg>'
+ const mx=Math.max(...s),pos=s.filter(x=>x>0),b=mx>4?Math.min(...pos):1,x=i=>18+i*13,y=f=>18+f*19
+ let h=''
+ for(let i=0;i<6;i++)h+=`<path d="M${x(i)} 18V94" stroke="var(--dim)"/>`
+ for(let f=0;f<5;f++)h+=`<path d="M18 ${y(f)}H83" stroke="${f||b>1?'var(--dim)':'var(--ink)'}" stroke-width="${f||b>1?1:4}"/>`
+ if(b>1)h+=`<text x="8" y="32" text-anchor="middle" font-size="12" fill="var(--ink)">${b}</text>`
+ const lo=Math.min(...pos);if(!s.includes(0)&&s.filter(v=>v==lo).length>1)h+=`<path d="M${x(s.indexOf(lo))} ${y(lo-b)+9.5}H${x(s.lastIndexOf(lo))}" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/>`
+ s.forEach((v,i)=>h+=v>0?`<circle cx="${x(i)}" cy="${y(v-b)+9.5}" r="5.5" fill="var(--fill)"/>`:v?`<path d="M${x(i)-3} 6l6 6m0-6l-6 6" stroke="var(--dim)" stroke-width="1.5"/>`:`<circle cx="${x(i)}" cy="9" r="3.3" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`)
+ return`<svg viewBox="0 0 100 100" aria-hidden="true">${h}</svg>`
+}
+// ---- เสียงดีด (Karplus–Strong) ----
+let ac,out;const buf={}
+function pluck(n,t){
+ if(!buf[n]){const r=ac.sampleRate,p=Math.round(r/(440*2**((n-69)/12))),L=r*2|0,b=ac.createBuffer(1,L,r),d=b.getChannelData(0)
+  for(let i=0;i<p;i++)d[i]=Math.random()*2-1
+  for(let k=0;k<2;k++)for(let i=1;i<p;i++)d[i]=(d[i]+d[i-1])/2
+  for(let i=p;i<L;i++)d[i]=.4985*(d[i-p]+d[i-p+(i>p?-1:0)])
+  for(let i=L-4000;i<L;i++)d[i]*=(L-i)/4000
+  buf[n]=b}
+ const s=ac.createBufferSource();s.buffer=buf[n];s.connect(out);s.start(t)
+}
+function strum(c,cap=0){
+ const s=shape(c);if(!s)return
+ try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();out=ac.createGain();out.gain.value=.45;out.connect(ac.destination)}
+ ac.resume();let t=ac.currentTime+.03;s.forEach((v,i)=>{if(v>=0){pluck([40,45,50,55,59,64][i]+v+cap,t);t+=.028}})}catch{}
+}
+// ---- คอกีตาร์หน้าแรก ----
+let nc='G'
+function neck(){
+ const e=$('neck'),W=e.clientWidth,H=e.clientHeight;if(!W)return
+ const N=5,x0=Math.max(16,W*.06),x1=W*.7,top=H*.17,bot=H*.83,y=i=>bot-(i+.5)*(bot-top)/6,fx=f=>x0+(x1-x0)*f/N,s=shape(nc)
+ let h=`<defs><linearGradient id="wd" x2="0" y2="1"><stop stop-color="#f0b45c"/><stop offset="1" stop-color="#cf7f34"/></linearGradient><linearGradient id="fb" x2="0" y2="1"><stop stop-color="#5b3426"/><stop offset="1" stop-color="#3c2018"/></linearGradient></defs>
+ <path d="M${W+9} ${-H*.3}H${W*.86}C${W*.76} ${-H*.1} ${x1} ${H*.05} ${x1} ${H*.5}S${W*.76} ${H*1.1} ${W*.86} ${H*1.3}H${W+9}Z" fill="#7b3d1b"/>
+ <path d="M${W+9} ${-H*.3}H${W*.88}C${W*.775} ${-H*.1} ${x1+8} ${H*.08} ${x1+8} ${H*.5}S${W*.775} ${H*1.1} ${W*.88} ${H*1.3}H${W+9}Z" fill="url(#wd)"/>
+ <circle cx="${W*.9}" cy="${H/2}" r="${H*.37}" fill="#7b3d1b"/><circle cx="${W*.9}" cy="${H/2}" r="${H*.34}" fill="#f7dca4"/><circle cx="${W*.9}" cy="${H/2}" r="${H*.31}" fill="#2a130c"/>
+ <path d="M0 ${top+9}H${W*.79}V${bot+9}H0Z" fill="#0003"/><path d="M0 ${top}H${W*.79}V${bot}H0Z" fill="url(#fb)"/><path d="M0 ${top}H${x0}V${bot}H0Z" fill="#a85a28"/>`
+ for(let f=1;f<=N+1;f++)if(fx(f)<W*.79)h+=`<path d="M${fx(f)} ${top}V${bot}" stroke="#d9dde0" stroke-width="3"/>`
+ for(const f of[3,5])h+=`<circle cx="${(fx(f)+fx(f-1))/2}" cy="${H/2}" r="6" fill="#f3ead8"/>`
+ h+=`<path d="M${x0} ${top}V${bot}" stroke="#fff8e8" stroke-width="7"/>`
+ for(let i=0;i<6;i++)h+=`<path d="M0 ${y(i)}H${W}" stroke="${s[i]<0?'#8f8078':'#f4efe4'}" stroke-width="${3.4-i*.4}"/>`
+ s.forEach((v,i)=>{if(v>0)h+=`<circle cx="${(fx(v)+fx(v-1))/2}" cy="${y(i)}" r="${Math.min(13,H*.052)}" fill="var(--fill)" stroke="#fff" stroke-width="2"/>`})
+ e.innerHTML=h
+}
+const PK=['G','C','D','Em','Am','F','A','E','Dm','Bm']
+function picks(){$('pick').innerHTML=PK.map(c=>`<button data-c="${c}" aria-pressed="${c==nc}">${c}</button>`).join('');neck()}
+$('pick').onclick=e=>{const c=e.target.dataset.c;if(c){nc=c;picks();$('pick').querySelector(`[data-c="${c}"]`).focus();strum(c)}}
+$('neck').onclick=()=>strum(nc)
+$('neck').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();strum(nc)}}
+const ro=new ResizeObserver(neck);ro.observe($('neck'))
+
+// ---- รายการเพลง ----
+const all=()=>[...mine.map(s=>({...s,cat:'mine'})),...SONGS]
+const chords=t=>[...new Set([...t.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]).filter(isC))]
+const TABS={all:'ทั้งหมด',easy:'มือใหม่',thai:'ไทยเดิม',inter:'สากล',kids:'เพลงเด็ก',practice:'ฝึกทางคอร์ด',fav:'เพลงโปรด',mine:'เพลงที่เพิ่มเอง'}
+const inTab=s=>tab=='all'||(tab=='fav'?fav.includes(s.id):tab=='easy'?(c=>c.length&&c.length<5&&c.every(easy))(chords(s.text)):s.cat==tab)
+const star=id=>`<button class="star" data-star="${esc(id)}" aria-pressed="${fav.includes(id)}" aria-label="เพลงโปรด"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.200l-5.600 3.100 1.200-6.300L3 9.600l6.300-.8z"/></svg></button>`
+function list(){
+ $('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k==tab}">${v}</button>`).join('')
+ const raw=$('q').value.trim(),q=raw.toLowerCase(),r=all().filter(s=>inTab(s)&&(!q||(s.title+' '+s.artist+' '+s.text.replace(/\[[^\]]*\]/g,'')).toLowerCase().includes(q)||chords(s.text).includes(raw)))
+ $('list').innerHTML=r.map(s=>`<li><a href="${s.url?esc(s.url)+'" target="_blank" rel="noopener':'#'+esc(s.id)}"><strong>${esc(s.title)}</strong><small>${s.url?'เปิดที่ '+esc(new URL(s.url).hostname.replace(/^www\./,'')):esc(s.artist||'ไม่ระบุศิลปิน')}</small><small class="cs">${esc(chords(s.text).slice(0,7).join('  '))}</small></a>${s.url?`<button class="x" data-del="${esc(s.id)}" aria-label="ลบลิงก์ ${esc(s.title)}">ลบ</button>`:''}${star(s.id)}</li>`).join('')
+ const n=$('none');n.hidden=r.length>0
+ if(!r.length)n.innerHTML=q?'<p>ยังไม่มีเพลงนี้ในคลัง ค้นต่อจากทั้งเว็บได้ด้านล่าง</p>'
+  :tab=='fav'?'<p>ยังไม่มีเพลงโปรด กดรูปดาวข้างชื่อเพลงเพื่อเก็บไว้ที่นี่</p>':'<p>ยังไม่มีเพลงที่เพิ่มเอง</p><button class="b go" data-new>เพิ่มเพลงแรก</button>'
+ $('web').hidden=!q;$('web-t').textContent=`หาคอร์ด “${raw}” จากทั้งเว็บ`
+ const g=x=>'https://www.google.com/search?q='+encodeURIComponent(x)
+ $('web-l').innerHTML=[['Google',g('คอร์ด '+raw)],['Chordtabs',g(raw+' site:chordtabs.in.th')],['Dochord',g(raw+' site:dochord.com')],['Ultimate Guitar',g(raw+' chords site:ultimate-guitar.com')],['YouTube','https://www.youtube.com/results?search_query='+encodeURIComponent(raw+' สอนกีตาร์')]].map(([t,u])=>`<a class="b" target="_blank" rel="noopener" href="${esc(u)}">${t}</a>`).join('')
+}
+const okUrl=u=>{try{return/^https?:$/.test(new URL(u).protocol)}catch{return false}}
+$('web-f').noValidate=true
+$('web-f').onsubmit=e=>{e.preventDefault();const u=$('web-u').value.trim(),er=$('web-e');if(!okUrl(u))return er.textContent='วางลิงก์ที่ขึ้นต้นด้วย https:// ก่อน'
+ er.textContent='';mine=[{id:'my-'+Date.now().toString(36),title:$('q').value.trim(),artist:'',key:'',text:'',url:u},...mine];const ok=save('mine',mine);$('web-u').value='';tab='all';list();toast(ok?'เก็บลิงก์ไว้ในรายการแล้ว':'เบราว์เซอร์นี้ไม่ยอมให้เก็บข้อมูล ลิงก์จะหายเมื่อปิดหน้า')}
+$('web').onclick=e=>{if('new'in e.target.dataset)edit(null,$('q').value.trim())}
+$('list').onclick=e=>{const id=e.target.dataset.del;if(!id)return;const old=mine;mine=mine.filter(x=>x.id!=id);save('mine',mine);list();toast('ลบลิงก์แล้ว','เลิกทำ',()=>{mine=old;save('mine',mine);list()})}
+$('q').oninput=list
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;list();$('tabs').querySelector(`[data-t=${t}]`).focus()}}
+$('none').onclick=e=>{if('new'in e.target.dataset)edit(null,$('q').value.trim())}
+addEventListener('click',e=>{const b=e.target.closest('[data-star]');if(!b)return;const id=b.dataset.star,on=!fav.includes(id)
+ fav=on?[...fav,id]:fav.filter(x=>x!=id);save('fav',fav);b.setAttribute('aria-pressed',on);if(tab=='fav')list()})
+
+// ---- แผ่นคอร์ด ----
+const seg=Intl.Segmenter?new Intl.Segmenter('th',{granularity:'word'}):null
+const first=t=>{if(!seg)return t;let o='';for(const x of seg.segment(t)){o+=x.segment;if(o.replace(/\p{Mn}/gu,'').length>3)break}return o}
+function sheet(text,tr=c=>c){
+ return text.split('\n').map(l=>{
+  l=l.trimEnd();if(!l)return'<div class="ln gap"></div>'
+  if(l[0]=='#')return`<h3>${esc(l.slice(1).trim())}</h3>`
+  return'<div class="ln">'+(l.match(/\s+|(?:\[[^\]]*\]|[^\s\[])+|\[/g)||[]).map(w=>{
+   if(!w.trim())return' '
+   const h=w.split(/(\[[^\]]+\])/).filter(Boolean);let o=''
+   for(let i=0;i<h.length;i++){const c=h[i].match(/^\[(.+)\]$/)
+    if(c&&isC(c[1])){let t=h[i+1]&&!/^\[.+\]$/.test(h[i+1])?h[++i]:'';const a=first(t),n=tr(c[1]);o+=`<span class="g"><button tabindex="-1" data-c="${esc(n)}">${esc(n)}</button>${esc(a)||'&nbsp;'}</span>${esc(t.slice(a.length))}`}
+    else o+=esc(h[i])}
+   return/[\u0e00-\u0e7f]/.test(w)?o:`<span class="nw">${o}</span>`
+  }).join('')+'</div>'}).join('')
+}
+const st=()=>set[cur.id]||(set[cur.id]={k:0,c:0})
+function show(){
+ const s=st(),k0=isC(cur.key||'')?cur.key:chords(cur.text)[0]||'C',root=shift(k0,s.k,flat(shift(k0,s.k))),f=flat(shift(k0,s.k-s.c)),tr=c=>shift(c,s.k-s.c,f)
+ $('key').textContent=root;$('capo').value=s.c;$('sheet').style.setProperty('--fs',fs+'px');$('sheet').innerHTML=sheet(cur.text,tr)
+ $('dia').innerHTML=chords(cur.text).map(tr).map(c=>`<button data-c="${esc(c)}" aria-label="ฟังคอร์ด ${esc(c)}">${esc(c)}${diagram(c)}</button>`).join('')
+ $('note').textContent=(s.c?`คาดคาโป้ช่อง ${s.c} แล้วจับตามคอร์ดที่เห็น เสียงจริงคือคีย์ ${root} `:'')+(cur.arr?'คอร์ดเพลงนี้เรียบเรียงใหม่สำหรับเว็บนี้ ทำนองพื้นบ้านร้องได้หลายแบบ ปรับตามหูได้':'')
+}
+function open(s){
+ cur=s;$('home').hidden=true;$('song').hidden=false;$('ttl').textContent=s.title;$('art').textContent=s.artist||''
+ $('acts').innerHTML=star(s.id)+`<button class="b" data-a="edit">${s.cat=='mine'?'แก้ไข':'คัดลอกไปแก้'}</button>`+(s.cat=='mine'?'<button class="b" data-a="del">ลบ</button>':'')
+ show();scrollTo(0,0)
+}
+let pos=0
+function route(){
+ stop();const id=location.hash.slice(1),s=all().find(x=>x.id==id&&!x.url)
+ if(s){if(!cur)pos=scrollY;open(s)}else{cur=null;$('song').hidden=true;$('home').hidden=false;list();neck();scrollTo(0,pos)}
+}
+const go=h=>{if(location.hash=='#'+h)route();else location.hash=h}
+$('capo').innerHTML=[0,1,2,3,4,5,6,7].map(n=>`<option value="${n}">${n?'คาโป้ช่อง '+n:'ไม่ใช้คาโป้'}</option>`).join('')
+const upd=()=>{save('set',set);show()}
+$('capo').onchange=e=>{st().c=+e.target.value;upd()}
+$('easy').onclick=()=>{const s=st(),cs=chords(cur.text),bad=n=>cs.filter(c=>!easy(shift(c,s.k-n,false))).length;let b=0;for(let n=1;n<8;n++)if(bad(n)<bad(b))b=n
+ s.c=b;upd();toast(b?`คาดคาโป้ช่อง ${b} จะจับง่ายที่สุดโดยคีย์ไม่เปลี่ยน`:'ไม่ใช้คาโป้ก็จับง่ายที่สุดแล้ว')}
+$('bar').addEventListener('click',e=>{const d=e.target.dataset;if(d.k){const s=st();s.k=mod(s.k+ +d.k);upd()}if(d.f){fs=Math.min(34,Math.max(14,fs+ +d.f));save('fs',fs);show()}})
+$('song').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;strum(b.dataset.c,st().c)
+ for(const x of $('dia').children){x.classList.toggle('hit',x.dataset.c==b.dataset.c)}})
+$('acts').onclick=e=>{const a=e.target.dataset.a;if(a=='edit')edit(cur)
+ if(a=='del'){const old=mine,t=cur.title;mine=mine.filter(x=>x.id!=cur.id);save('mine',mine);go('home');toast(`ลบ “${t}” แล้ว`,'เลิกทำ',()=>{mine=old;save('mine',mine);list()})}}
+
+// ---- เลื่อนอัตโนมัติ ----
+let run=0,lock=null;$('spd').value=load('spd',3);$('spd').oninput=e=>save('spd',+e.target.value)
+function stop(){run=0;$('play').textContent='เลื่อนอัตโนมัติ';lock?.release?.().catch(()=>{});lock=null}
+function start(){
+ const id=run=Math.random();let y=scrollY,t=performance.now();$('play').textContent='หยุดเลื่อน'
+ navigator.wakeLock?.request('screen').then(l=>{if(run==id)lock=l;else l.release()}).catch(()=>{})
+ const f=n=>{if(run!=id)return;if(Math.abs(scrollY-y)>3)y=scrollY;y+=(n-t)/1000*$('spd').value*6;t=n;scrollTo(0,y)
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-1)return stop();requestAnimationFrame(f)};requestAnimationFrame(f)
+}
+$('play').onclick=()=>run?stop():start()
+addEventListener('keydown',e=>{if(e.key==' '&&cur&&!document.querySelector('dialog[open]')&&!e.target.closest('button,input,select,a,textarea')){e.preventDefault();run?stop():start()}})
+
+// ---- เพิ่ม/แก้เพลง ----
+const wd=s=>[...s].filter(c=>!/\p{Mn}/u.test(c)).length
+function merge(text){ // แปลงแบบคอร์ดอยู่บรรทัดบน ให้เป็น [C]เนื้อ
+ const L=text.replace(/\r/g,'').replace(/\t/g,'    ').split('\n'),o=[],cl=l=>l?.trim()&&l.trim().split(/\s+/).every(isC)
+ for(let i=0;i<L.length;i++){
+  if(!cl(L[i])){o.push(L[i]);continue}
+  const cs=[...L[i].matchAll(/\S+/g)].map(m=>[m.index,m[0]]),nx=L[i+1]
+  if(!nx?.trim()||cl(nx)||nx[0]=='#'||nx.includes('[')){o.push(cs.map(c=>`[${c[1]}]`).join(' '));continue}
+  let r='',col=0;for(const g of nx.match(/\P{Mn}\p{Mn}*/gu)||[]){while(cs.length&&cs[0][0]<=col&&!/^[\u0e30\u0e32\u0e33\u0e45]/.test(g))r+=`[${cs.shift()[1]}]`;r+=g;col+=wd(g)}
+  o.push(r+cs.map(c=>` [${c[1]}]`).join(''));i++}
+ return o.join('\n').trim()
+}
+let eid=null
+const F=['title','artist','key','text'],prev=()=>$('prev').innerHTML=sheet(merge($('e-text').value))
+function edit(s,title=''){
+ eid=s?.cat=='mine'?s.id:null;const d=s||load('draft',null)||{}
+ $('edt').textContent=eid?'แก้ไขเพลง':s?'ทำสำเนาไปแก้':'เพิ่มเพลง'
+ for(const f of F)$('e-'+f).value=d[f]||'';if(title)$('e-title').value=title
+ $('e-err').textContent='';prev();$('ed').showModal()
+}
+$('form').oninput=()=>{prev();if(!eid)save('draft',Object.fromEntries(F.map(f=>[f,$('e-'+f).value])))}
+$('form').onsubmit=e=>{
+ e.preventDefault();const v=Object.fromEntries(F.map(f=>[f,$('e-'+f).value.trim()]));v.text=merge($('e-text').value)
+ const c=chords(v.text),er=m=>$('e-err').textContent=m
+ if(!v.title)return er('ใส่ชื่อเพลงก่อน');if(!c.length)return er('ยังไม่มีคอร์ดในเพลง ใส่อย่างน้อยหนึ่งคอร์ด เช่น [C]')
+ if(v.key&&!isC(v.key))return er('คีย์ไม่ถูกต้อง ตัวอย่างเช่น G หรือ Am');v.key||=c[0]
+ v.id=eid||'my-'+Date.now().toString(36);mine=eid?mine.map(x=>x.id==eid?v:x):[v,...mine]
+ const ok=save('mine',mine);save('draft',null);$('ed').close();go(v.id);toast(ok?'บันทึกเพลงแล้ว':'เบราว์เซอร์นี้ไม่ยอมให้เก็บข้อมูล เพลงจะหายเมื่อปิดหน้า ให้คัดลอกข้อมูลสำรองไว้')
+}
+$('add').onclick=()=>edit()
+for(const b of document.querySelectorAll('[data-x]'))b.onclick=()=>b.closest('dialog').close()
+$('exp').onclick=async()=>{if(!mine.length)return toast('ยังไม่มีเพลงที่เพิ่มเองให้สำรอง');const t=JSON.stringify(mine)
+ try{await navigator.clipboard.writeText(t);toast(`คัดลอก ${mine.length} เพลงแล้ว วางเก็บไว้ในโน้ตได้เลย`)}catch{$('r-text').value=t;$('r-err').textContent='คัดลอกอัตโนมัติไม่ได้ ให้เลือกข้อความด้านบนแล้วคัดลอกเอง';$('rd').showModal();$('r-text').select()}}
+$('imp').onclick=()=>{$('r-text').value='';$('r-err').textContent='';$('rd').showModal()}
+$('r-go').onclick=()=>{try{
+ const a=JSON.parse($('r-text').value).filter(s=>s&&['id','title','text'].every(k=>typeof s[k]=='string')&&/^my-[a-z0-9]+$/.test(s.id)).map(s=>({id:s.id,title:s.title,artist:String(s.artist||''),key:String(s.key||''),text:s.text,...(okUrl(s.url)?{url:s.url}:{})})),n=a.filter(s=>!mine.some(m=>m.id==s.id))
+ if(!a.length)throw 0;mine=[...n,...mine];save('mine',mine);$('rd').close();list();toast(`กู้คืนเพิ่ม ${n.length} เพลง`)}catch{$('r-err').textContent='อ่านข้อมูลสำรองไม่ได้ ตรวจว่าคัดลอกมาครบทั้งหมด'}}
+let tm
+function toast(m,b,f){const t=$('toast');t.textContent=m;if(b){const x=document.createElement('button');x.textContent=b;x.onclick=()=>{f();t.hidden=true};t.append(x)}t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,b?8000:4000)}
+addEventListener('hashchange',route);picks();route()
+}
+</script>
+</body>
+</html>
