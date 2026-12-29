@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>รวมคอร์ดกีตาร์</title>
-<meta name="claude:search" content="เว็บรวมเพลงพร้อมคอร์ดกีตาร์ภาษาไทย ค้นหาเพลง เปลี่ยนคีย์ ใส่คาโป้ ดูรูปจับคอร์ด กดฟังเสียงคอร์ด เลื่อนเนื้ออัตโนมัติ เก็บเพลงโปรด เพิ่มเพลงเอง และค้นเพลงอื่นต่อใน Google แล้วเก็บลิงก์ไว้ได้ หน้าแรกเป็นคอกีตาร์สีฟ้าที่กดดีดได้ Thai guitar chords, chord sheets, songbook, transpose, คล้าย Ultimate Guitar">
+<meta name="claude:search" content="เว็บรวมเพลงพร้อมคอร์ดกีตาร์ภาษาไทย ค้นหาเพลง มีรายชื่อเพลงฮิต เปลี่ยนคีย์ ใส่คาโป้ ดูรูปจับคอร์ด กดฟังเสียงคอร์ด เลื่อนเนื้ออัตโนมัติ เก็บเพลงโปรด เพิ่มเพลงเอง และค้นเพลงอื่นต่อใน Google แล้วเก็บลิงก์ไว้ได้ หน้าแรกเป็นคอกีตาร์สีฟ้าที่กดดีดได้ Thai guitar chords, chord sheets, songbook, transpose, คล้าย Ultimate Guitar">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Noto+Sans+Thai:wght@400;500;700&display=swap">
 <style>
@@ -70,7 +70,7 @@ textarea{height:300px;font:16px/1.5 "Noto Sans Mono","Noto Sans Thai",monospace;
 <section class="w"><ul id="list"></ul><div class="none" id="none" hidden></div>
 <div id="web" hidden><h2 id="web-t"></h2><div class="row" id="web-l"></div>
 <form class="row" id="web-f"><input id="web-u" type="url" inputmode="url" placeholder="เจอแล้ว วางลิงก์หน้าเพลงที่นี่" aria-label="ลิงก์หน้าเพลง"><button class="b go">เก็บลิงก์</button><button type="button" class="b" data-new>พิมพ์คอร์ดเอง</button></form><p class="err" id="web-e" role="alert"></p></div></section>
-<footer><div class="w"><p>เพลงที่มากับเว็บเป็นเพลงพื้นบ้านและเพลงที่หมดลิขสิทธิ์แล้ว เพลงอื่นคุณเพิ่มเองได้ เพลงที่เพิ่มเก็บอยู่ในเบราว์เซอร์นี้เท่านั้น จึงควรสำรองไว้</p>
+<footer><div class="w"><p>เพลงที่มีเนื้อและคอร์ดในเว็บเป็นเพลงพื้นบ้านและเพลงที่หมดลิขสิทธิ์แล้ว ส่วนเพลงฮิตมีแค่ชื่อ กดแล้วไปค้นคอร์ดใน Google เพลงอื่นคุณเพิ่มเองได้ เพลงที่เพิ่มเก็บอยู่ในเบราว์เซอร์นี้เท่านั้น จึงควรสำรองไว้</p>
 <div class="row"><button class="b" id="exp">คัดลอกข้อมูลสำรอง</button><button class="b" id="imp">กู้คืนจากข้อมูลสำรอง</button></div></div></footer>
 </main>
 <main id="song" hidden>
@@ -91,6 +91,7 @@ textarea{height:300px;font:16px/1.5 "Noto Sans Mono","Noto Sans Thai",monospace;
 <dialog id="rd" aria-labelledby="rdt"><h2 id="rdt">กู้คืนเพลง</h2><p class="hint">วางข้อมูลสำรองที่คัดลอกไว้ เพลงที่มีอยู่จะไม่หาย</p><textarea id="r-text" aria-label="ข้อมูลสำรอง"></textarea><p class="err" id="r-err" role="alert"></p><div class="row"><button class="b go" id="r-go">กู้คืน</button><button class="b" data-x>ยกเลิก</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="songs.js"></script>
+<script src="hits.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
@@ -169,15 +170,16 @@ $('neck').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();strum(
 const ro=new ResizeObserver(neck);ro.observe($('neck'))
 
 // ---- รายการเพลง ----
-const all=()=>[...mine.map(s=>({...s,cat:'mine'})),...SONGS]
+const HL=Object.entries(HITS).flatMap(([artist,t])=>t.map(title=>({id:'hit '+title+' '+artist,title,artist,cat:'hit',text:'',url:'https://www.google.com/search?q='+encodeURIComponent('คอร์ด '+title+' '+artist)})))
+const all=()=>[...mine.map(s=>({...s,cat:'mine'})),...SONGS,...HL]
 const chords=t=>[...new Set([...t.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]).filter(isC))]
-const TABS={all:'ทั้งหมด',easy:'มือใหม่',thai:'ไทยเดิม',inter:'สากล',kids:'เพลงเด็ก',practice:'ฝึกทางคอร์ด',fav:'เพลงโปรด',mine:'เพลงที่เพิ่มเอง'}
+const TABS={all:'ทั้งหมด',hit:'เพลงฮิต',easy:'มือใหม่',thai:'ไทยเดิม',inter:'สากล',kids:'เพลงเด็ก',practice:'ฝึกทางคอร์ด',fav:'เพลงโปรด',mine:'เพลงที่เพิ่มเอง'}
 const inTab=s=>tab=='all'||(tab=='fav'?fav.includes(s.id):tab=='easy'?(c=>c.length&&c.length<5&&c.every(easy))(chords(s.text)):s.cat==tab)
 const star=id=>`<button class="star" data-star="${esc(id)}" aria-pressed="${fav.includes(id)}" aria-label="เพลงโปรด"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.200l-5.600 3.100 1.200-6.300L3 9.600l6.300-.8z"/></svg></button>`
 function list(){
  $('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k==tab}">${v}</button>`).join('')
  const raw=$('q').value.trim(),q=raw.toLowerCase(),r=all().filter(s=>inTab(s)&&(!q||(s.title+' '+s.artist+' '+s.text.replace(/\[[^\]]*\]/g,'')).toLowerCase().includes(q)||chords(s.text).includes(raw)))
- $('list').innerHTML=r.map(s=>`<li><a href="${s.url?esc(s.url)+'" target="_blank" rel="noopener':'#'+esc(s.id)}"><strong>${esc(s.title)}</strong><small>${s.url?'เปิดที่ '+esc(new URL(s.url).hostname.replace(/^www\./,'')):esc(s.artist||'ไม่ระบุศิลปิน')}</small><small class="cs">${esc(chords(s.text).slice(0,7).join('  '))}</small></a>${s.url?`<button class="x" data-del="${esc(s.id)}" aria-label="ลบลิงก์ ${esc(s.title)}">ลบ</button>`:''}${star(s.id)}</li>`).join('')
+ $('list').innerHTML=r.map(s=>`<li><a href="${s.url?esc(s.url)+'" target="_blank" rel="noopener':'#'+esc(s.id)}"><strong>${esc(s.title)}</strong><small>${s.cat=='hit'?esc(s.artist)+' (ค้นคอร์ดใน Google)':s.url?'เปิดที่ '+esc(new URL(s.url).hostname.replace(/^www\./,'')):esc(s.artist||'ไม่ระบุศิลปิน')}</small><small class="cs">${esc(chords(s.text).slice(0,7).join('  '))}</small></a>${s.url&&s.cat=='mine'?`<button class="x" data-del="${esc(s.id)}" aria-label="ลบลิงก์ ${esc(s.title)}">ลบ</button>`:''}${star(s.id)}</li>`).join('')
  const n=$('none');n.hidden=r.length>0
  if(!r.length)n.innerHTML=q?'<p>ยังไม่มีเพลงนี้ในคลัง ค้นต่อจากทั้งเว็บได้ด้านล่าง</p>'
   :tab=='fav'?'<p>ยังไม่มีเพลงโปรด กดรูปดาวข้างชื่อเพลงเพื่อเก็บไว้ที่นี่</p>':'<p>ยังไม่มีเพลงที่เพิ่มเอง</p><button class="b go" data-new>เพิ่มเพลงแรก</button>'
