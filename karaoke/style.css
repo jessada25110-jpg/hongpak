@@ -1,0 +1,81 @@
+:root{color-scheme:light dark;--stage:light-dark(#ffcf2e,#3a2c05);--on:light-dark(#241a02,#ffe9a6);--bg:light-dark(#fff,#16130c);--paper:light-dark(#fff,#221d12);--ink:light-dark(#1f1a10,#f4ecd9);--dim:light-dark(#655b47,#b9ad93);--line:light-dark(#ddd4c0,#463d2a);--go:light-dark(#d42f1c,#ff6b52);--go-ink:light-dark(#fff,#220500);--night:#1b1230;--sung:#ffcf2e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:clip}
+h1,h2,button,.b,.words,#title{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500}
+h1,h2,p{margin:0}h1{font-size:30px;line-height:1.3;font-weight:600}h2{font-size:24px;line-height:1.35}
+button,input,textarea{font-size:16px;color:inherit}input,textarea{font-family:inherit}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid light-dark(#1259c3,#8fc1ff);outline-offset:2px}
+.screen :focus-visible{outline-color:#8fc1ff}
+.w{max-width:1080px;margin:auto;padding:0 20px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;padding-block:14px}
+.btn{min-height:46px;padding:8px 20px;border-radius:24px;border:2px solid currentColor;background:none;cursor:pointer;white-space:nowrap}
+.btn.small{min-height:44px;padding:4px 16px;font-size:15px;flex:none}
+.btn:disabled{opacity:.45;cursor:default}
+.go{background:var(--go);border-color:var(--go);color:var(--go-ink)}
+.link{border:0;background:none;padding:10px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.err{color:light-dark(#a01605,#ff9a86);font-weight:500}.err:not(:empty){margin-top:12px}
+.dim{color:var(--dim);font-size:15px}
+
+.screen{background:var(--night);color:#fff;color-scheme:dark;padding:26px 0;min-height:min(46vh,420px);display:grid;align-items:center}
+.screen.drop{outline:4px dashed var(--sung);outline-offset:-14px}
+#idle{max-width:680px}#idle h2{font-size:clamp(30px,5vw,46px);line-height:1.3;margin-bottom:16px}
+#idle p{margin-top:12px;color:#d9d1ea}
+#find,.row{display:flex;gap:10px}
+#find input,.row input,dialog textarea{flex:1;min-height:50px;border:2px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);padding:8px 16px}
+#find input{font-size:19px;border-color:#fff;background:#fff;color:#1f1a10}#find input::placeholder{color:#655b47;opacity:1}
+#find .go{background:var(--sung);border-color:var(--sung);color:#241a02;padding-inline:26px}
+.now{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.now b{font-size:19px;margin-right:10px}.now span{color:#d9d1ea}
+.now>div{overflow-wrap:anywhere}
+.words{min-height:230px;display:grid;align-content:center;gap:10px;text-align:center;padding:14px 0 4px;font-size:clamp(28px,5.2vw,52px);line-height:1.45;overflow-wrap:anywhere}
+.words .ln span{background:linear-gradient(90deg,var(--sung) 0 50%,#fff 50%) no-repeat;background-size:200% 100%;background-position:calc(100% - var(--p,0)*100%) 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.words .next{font-size:.62em;color:#bfb4d6}
+.words .wait{display:flex;gap:14px;justify-content:center;height:22px}.words .wait i{width:18px;height:18px;border-radius:50%;background:var(--sung)}
+.words .wait i.off{opacity:.22}
+.words.plain{display:block;font-size:clamp(20px,3vw,28px);max-height:46vh;overflow:auto;line-height:1.7}
+.words.plain p{padding:2px 0}.words.plain p.on{color:var(--sung)}
+.words .msg{font:18px/1.6 Sarabun,"Noto Sans Thai",sans-serif;color:#d9d1ea}
+.under{display:flex;gap:8px 12px;justify-content:center;flex-wrap:wrap;margin-top:10px;align-items:center;font-size:15px}
+#tube iframe{display:block;width:100%;aspect-ratio:16/9;max-height:62vh;border:0;margin-top:14px}
+
+.stage{background:var(--stage);color:var(--on);padding:18px 0 24px}
+.line{display:flex;align-items:center;gap:14px}
+time{font-variant-numeric:tabular-nums}
+.play{width:58px;height:58px;border-radius:50%;border:0;background:var(--on);color:var(--stage);cursor:pointer;display:grid;place-items:center;flex:none}.play svg{width:24px;fill:currentColor}
+.seek{flex:1;position:relative;height:44px}.seek input{position:absolute;inset:0;width:100%;margin:0;height:44px;accent-color:var(--on)}
+.seek canvas{position:absolute;left:0;right:0;bottom:2px;width:100%;height:5px;border-radius:3px;background:color-mix(in srgb,var(--on) 18%,transparent)}
+#work{font-size:15px;min-height:1.6em;margin-left:72px}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px}
+.modes button{min-height:44px;padding:6px 18px;border-radius:24px;border:2px solid var(--on);background:none;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--on);color:var(--stage)}
+.band{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.who{text-align:center}
+.who button{border:0;background:none;cursor:pointer;width:100%;padding:6px 0 2px;border-radius:16px;line-height:1.35}
+.who svg{width:min(100%,130px);display:block;margin:0 auto 2px;overflow:visible}
+.who .body{transform-origin:50px 100px;transform:translateY(calc(var(--v,0)*-9px)) scaleY(calc(1 + var(--v,0)*.05))}
+.who .mouth{transform-origin:50px 69px;transform:scaleY(calc(1 + var(--v,0)*2.4))}
+.who .zz{display:none}
+.who button[aria-pressed=false] .open,.who button[aria-pressed=false] .gear{display:none}
+.who button[aria-pressed=false] .zz{display:block}
+.who button[aria-pressed=false] svg{opacity:.5}
+.who .b{display:block}.who small{display:block;font:14px Sarabun,"Noto Sans Thai",sans-serif}
+.who input{width:100%;max-width:130px;height:44px;accent-color:var(--go);margin:0}
+.knobs{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:12px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--on) 30%,transparent)}
+.knob{display:flex;align-items:center;gap:10px}.knob input{width:120px;height:44px;accent-color:var(--go)}
+.knob output{font-variant-numeric:tabular-nums;min-width:2.6em;text-align:center}
+.round{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:none;font-size:20px;line-height:1;cursor:pointer}
+#micset{display:flex;flex-wrap:wrap;gap:0 18px}#micset label{display:flex;align-items:center;gap:8px;font-size:15px}
+#mic[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--go-ink)}
+
+.list{padding-block:26px 60px}.list>div{margin-bottom:30px}.list h2{margin-bottom:6px}.list h3{font:500 18px Mitr,"Noto Sans Thai",sans-serif;margin:22px 0 4px}
+.it{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:9px 0}
+.it>div{flex:1;overflow-wrap:anywhere;line-height:1.45}.it b{font-weight:700;display:block}.it small{color:var(--dim);font-size:14px}
+.it .play{width:46px;height:46px;background:var(--stage);color:var(--on)}.it .play svg{width:18px}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:22px}summary{cursor:pointer;min-height:32px;font-weight:500}details .row{margin:10px 0}
+dialog{border:0;border-radius:22px;padding:22px;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--paper);color:var(--ink)}dialog::backdrop{background:#0009}
+dialog form{margin:14px 0}dialog label{display:block;margin:14px 0 6px;font-size:15px}dialog textarea{width:100%;margin-bottom:12px;display:block}
+#lyrR{max-height:38vh;overflow:auto}#lyrR button.it{width:100%;text-align:left;border-width:1px 0 0;background:none;cursor:pointer;font-family:inherit;font-weight:400}
+@media(max-width:720px){.w{padding-inline:16px}.band{grid-template-columns:repeat(3,1fr);gap:10px 8px}.who svg{width:92px}.words{min-height:190px}#work{margin-left:0}.screen{padding:20px 0}.modes button{padding:6px 14px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.who .body,.who .mouth{transform:none}}
