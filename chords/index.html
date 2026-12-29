@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>รวมคอร์ดกีตาร์</title>
-<meta name="claude:search" content="เว็บรวมเพลงพร้อมคอร์ดกีตาร์ภาษาไทย ค้นหาเพลง เปลี่ยนคีย์ ใส่คาโป้ ดูรูปจับคอร์ด กดฟังเสียงคอร์ด เลื่อนเนื้ออัตโนมัติ เก็บเพลงโปรด และเพิ่มเพลงเองได้ หน้าแรกเป็นคอกีตาร์สีฟ้าที่กดดีดได้ Thai guitar chords, chord sheets, songbook, transpose, คล้าย Ultimate Guitar">
+<meta name="claude:search" content="เว็บรวมเพลงพร้อมคอร์ดกีตาร์ภาษาไทย ค้นหาเพลง เปลี่ยนคีย์ ใส่คาโป้ ดูรูปจับคอร์ด กดฟังเสียงคอร์ด เลื่อนเนื้ออัตโนมัติ เก็บเพลงโปรด เพิ่มเพลงเอง และค้นเพลงอื่นต่อใน Google แล้วเก็บลิงก์ไว้ได้ หน้าแรกเป็นคอกีตาร์สีฟ้าที่กดดีดได้ Thai guitar chords, chord sheets, songbook, transpose, คล้าย Ultimate Guitar">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Noto+Sans+Thai:wght@400;500;700&display=swap">
 <style>
@@ -35,6 +35,7 @@ h1{font-size:clamp(32px,5vw,46px);line-height:1.15;font-weight:600}
 #list .cs{color:var(--red);font-weight:700}
 .star{border:0;background:none;width:44px;height:44px;padding:10px}.star svg{width:24px;fill:none;stroke:var(--dim);stroke-width:1.7;display:block}.star[aria-pressed=true]{background:none!important}.star[aria-pressed=true] svg{fill:var(--fill);stroke:var(--fill)}
 .none{padding:28px 0}.none p{margin-bottom:12px}
+#web{background:var(--panel);border-radius:12px;padding:18px;margin-top:22px}#web h2{font-size:20px;margin-bottom:10px;overflow-wrap:anywhere}#web form{margin-top:12px}#web-u{flex:1 1 220px}#list .x{border:0;background:none;min-height:44px;padding:4px 8px;font-size:14px;color:var(--dim)}
 footer{margin-top:44px;padding:26px 0 32px;background:var(--panel);font-size:15px}footer p{max-width:70ch;margin-bottom:12px}
 .head{background:var(--sky);color:var(--on);padding:14px 0 18px}.head .row{justify-content:space-between}.head h2{font-size:clamp(28px,4.6vw,42px);line-height:1.25;font-weight:600;margin-top:8px}
 .head .b{background:light-dark(#ffffffa8,#ffffff1c);border-color:transparent}.head .star{background:none}.head .star svg{stroke:var(--on)}
@@ -64,9 +65,11 @@ textarea{height:300px;font:16px/1.5 "Noto Sans Mono","Noto Sans Thai",monospace;
 <header class="stage"><div class="w"><div class="top"><h1>รวมคอร์ดกีตาร์</h1><button class="b go" id="add">เพิ่มเพลง</button></div>
 <div class="row pick" id="pick" role="group" aria-label="เลือกคอร์ดบนคอกีตาร์"></div></div>
 <svg id="neck" role="button" tabindex="0" aria-label="ดีดคอร์ดที่เลือก"></svg></header>
-<section class="w find"><input id="q" type="search" placeholder="ค้นชื่อเพลง ศิลปิน เนื้อร้อง หรือคอร์ด" aria-label="ค้นหาเพลง">
+<section class="w find"><input id="q" type="search" placeholder="พิมพ์ชื่อเพลงอะไรก็ได้ หรือศิลปิน เนื้อร้อง คอร์ด" aria-label="ค้นหาเพลง">
 <div class="row tabs" id="tabs" role="group" aria-label="หมวดเพลง"></div></section>
-<section class="w"><ul id="list"></ul><div class="none" id="none" hidden></div></section>
+<section class="w"><ul id="list"></ul><div class="none" id="none" hidden></div>
+<div id="web" hidden><h2 id="web-t"></h2><div class="row" id="web-l"></div>
+<form class="row" id="web-f"><input id="web-u" type="url" inputmode="url" placeholder="เจอแล้ว วางลิงก์หน้าเพลงที่นี่" aria-label="ลิงก์หน้าเพลง"><button class="b go">เก็บลิงก์</button><button type="button" class="b" data-new>พิมพ์คอร์ดเอง</button></form><p class="err" id="web-e" role="alert"></p></div></section>
 <footer><div class="w"><p>เพลงที่มากับเว็บเป็นเพลงพื้นบ้านและเพลงที่หมดลิขสิทธิ์แล้ว เพลงอื่นคุณเพิ่มเองได้ เพลงที่เพิ่มเก็บอยู่ในเบราว์เซอร์นี้เท่านั้น จึงควรสำรองไว้</p>
 <div class="row"><button class="b" id="exp">คัดลอกข้อมูลสำรอง</button><button class="b" id="imp">กู้คืนจากข้อมูลสำรอง</button></div></div></footer>
 </main>
@@ -174,11 +177,20 @@ const star=id=>`<button class="star" data-star="${esc(id)}" aria-pressed="${fav.
 function list(){
  $('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k==tab}">${v}</button>`).join('')
  const raw=$('q').value.trim(),q=raw.toLowerCase(),r=all().filter(s=>inTab(s)&&(!q||(s.title+' '+s.artist+' '+s.text.replace(/\[[^\]]*\]/g,'')).toLowerCase().includes(q)||chords(s.text).includes(raw)))
- $('list').innerHTML=r.map(s=>`<li><a href="#${esc(s.id)}"><strong>${esc(s.title)}</strong><small>${esc(s.artist||'ไม่ระบุศิลปิน')}</small><small class="cs">${esc(chords(s.text).slice(0,7).join('  '))}</small></a>${star(s.id)}</li>`).join('')
+ $('list').innerHTML=r.map(s=>`<li><a href="${s.url?esc(s.url)+'" target="_blank" rel="noopener':'#'+esc(s.id)}"><strong>${esc(s.title)}</strong><small>${s.url?'เปิดที่ '+esc(new URL(s.url).hostname.replace(/^www\./,'')):esc(s.artist||'ไม่ระบุศิลปิน')}</small><small class="cs">${esc(chords(s.text).slice(0,7).join('  '))}</small></a>${s.url?`<button class="x" data-del="${esc(s.id)}" aria-label="ลบลิงก์ ${esc(s.title)}">ลบ</button>`:''}${star(s.id)}</li>`).join('')
  const n=$('none');n.hidden=r.length>0
- if(!r.length)n.innerHTML=q?`<p>ไม่พบ “${esc(raw)}” ลองหาจากเว็บอื่น แล้วเพิ่มเก็บไว้ที่นี่</p><div class="row"><a class="b" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('คอร์ด '+raw)}">ค้นคอร์ดใน Google</a><a class="b" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(raw+' สอนกีตาร์')}">หาคลิปสอนใน YouTube</a><button class="b go" data-new>เพิ่มเพลงนี้</button></div>`
+ if(!r.length)n.innerHTML=q?'<p>ยังไม่มีเพลงนี้ในคลัง ค้นต่อจากทั้งเว็บได้ด้านล่าง</p>'
   :tab=='fav'?'<p>ยังไม่มีเพลงโปรด กดรูปดาวข้างชื่อเพลงเพื่อเก็บไว้ที่นี่</p>':'<p>ยังไม่มีเพลงที่เพิ่มเอง</p><button class="b go" data-new>เพิ่มเพลงแรก</button>'
+ $('web').hidden=!q;$('web-t').textContent=`หาคอร์ด “${raw}” จากทั้งเว็บ`
+ const g=x=>'https://www.google.com/search?q='+encodeURIComponent(x)
+ $('web-l').innerHTML=[['Google',g('คอร์ด '+raw)],['Chordtabs',g(raw+' site:chordtabs.in.th')],['Dochord',g(raw+' site:dochord.com')],['Ultimate Guitar',g(raw+' chords site:ultimate-guitar.com')],['YouTube','https://www.youtube.com/results?search_query='+encodeURIComponent(raw+' สอนกีตาร์')]].map(([t,u])=>`<a class="b" target="_blank" rel="noopener" href="${esc(u)}">${t}</a>`).join('')
 }
+const okUrl=u=>{try{return/^https?:$/.test(new URL(u).protocol)}catch{return false}}
+$('web-f').noValidate=true
+$('web-f').onsubmit=e=>{e.preventDefault();const u=$('web-u').value.trim(),er=$('web-e');if(!okUrl(u))return er.textContent='วางลิงก์ที่ขึ้นต้นด้วย https:// ก่อน'
+ er.textContent='';mine=[{id:'my-'+Date.now().toString(36),title:$('q').value.trim(),artist:'',key:'',text:'',url:u},...mine];const ok=save('mine',mine);$('web-u').value='';tab='all';list();toast(ok?'เก็บลิงก์ไว้ในรายการแล้ว':'เบราว์เซอร์นี้ไม่ยอมให้เก็บข้อมูล ลิงก์จะหายเมื่อปิดหน้า')}
+$('web').onclick=e=>{if('new'in e.target.dataset)edit(null,$('q').value.trim())}
+$('list').onclick=e=>{const id=e.target.dataset.del;if(!id)return;const old=mine;mine=mine.filter(x=>x.id!=id);save('mine',mine);list();toast('ลบลิงก์แล้ว','เลิกทำ',()=>{mine=old;save('mine',mine);list()})}
 $('q').oninput=list
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;list();$('tabs').querySelector(`[data-t=${t}]`).focus()}}
 $('none').onclick=e=>{if('new'in e.target.dataset)edit(null,$('q').value.trim())}
@@ -215,7 +227,7 @@ function open(s){
 }
 let pos=0
 function route(){
- stop();const id=location.hash.slice(1),s=all().find(x=>x.id==id)
+ stop();const id=location.hash.slice(1),s=all().find(x=>x.id==id&&!x.url)
  if(s){if(!cur)pos=scrollY;open(s)}else{cur=null;$('song').hidden=true;$('home').hidden=false;list();neck();scrollTo(0,pos)}
 }
 const go=h=>{if(location.hash=='#'+h)route();else location.hash=h}
@@ -277,7 +289,7 @@ $('exp').onclick=async()=>{if(!mine.length)return toast('ยังไม่ม�
  try{await navigator.clipboard.writeText(t);toast(`คัดลอก ${mine.length} เพลงแล้ว วางเก็บไว้ในโน้ตได้เลย`)}catch{$('r-text').value=t;$('r-err').textContent='คัดลอกอัตโนมัติไม่ได้ ให้เลือกข้อความด้านบนแล้วคัดลอกเอง';$('rd').showModal();$('r-text').select()}}
 $('imp').onclick=()=>{$('r-text').value='';$('r-err').textContent='';$('rd').showModal()}
 $('r-go').onclick=()=>{try{
- const a=JSON.parse($('r-text').value).filter(s=>s&&['id','title','text'].every(k=>typeof s[k]=='string')&&/^my-[a-z0-9]+$/.test(s.id)).map(s=>({id:s.id,title:s.title,artist:String(s.artist||''),key:String(s.key||''),text:s.text})),n=a.filter(s=>!mine.some(m=>m.id==s.id))
+ const a=JSON.parse($('r-text').value).filter(s=>s&&['id','title','text'].every(k=>typeof s[k]=='string')&&/^my-[a-z0-9]+$/.test(s.id)).map(s=>({id:s.id,title:s.title,artist:String(s.artist||''),key:String(s.key||''),text:s.text,...(okUrl(s.url)?{url:s.url}:{})})),n=a.filter(s=>!mine.some(m=>m.id==s.id))
  if(!a.length)throw 0;mine=[...n,...mine];save('mine',mine);$('rd').close();list();toast(`กู้คืนเพิ่ม ${n.length} เพลง`)}catch{$('r-err').textContent='อ่านข้อมูลสำรองไม่ได้ ตรวจว่าคัดลอกมาครบทั้งหมด'}}
 let tm
 function toast(m,b,f){const t=$('toast');t.textContent=m;if(b){const x=document.createElement('button');x.textContent=b;x.onclick=()=>{f();t.hidden=true};t.append(x)}t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,b?8000:4000)}
